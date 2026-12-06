@@ -106,7 +106,7 @@ p{margin:0 0 .8em}
 .testata-testo{position:relative;z-index:2;padding-top:22px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 16px}
 .testata h1{font-size:clamp(2.3rem,8.5vw,4.4rem);letter-spacing:-.01em}
 .insieme{white-space:nowrap}
-.motto{margin:.2em 0 0;font-size:clamp(1.05rem,2.6vw,1.3rem);flex-basis:100%;opacity:0;animation:appari .7s ease 2.5s forwards}
+.motto{margin:.35em 0 0;padding-bottom:22px;font-size:clamp(1.05rem,2.6vw,1.3rem);flex-basis:100%;opacity:0;animation:appari .7s ease 2.5s forwards}
 .meteo-chip{position:absolute;top:22px;right:16px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);border:1px solid var(--bordo);border-radius:999px;padding:.3em .8em .3em .55em;font-weight:700;text-decoration:none;color:var(--inchiostro);font-size:.95rem}
 .paesaggio{display:block;width:100%;height:clamp(120px,18vw,240px);margin-top:-6px}
 .ri{display:inline-block;max-width:0;opacity:0;overflow:hidden;vertical-align:bottom;white-space:nowrap;animation:ri .9s cubic-bezier(.2,.8,.2,1) 2.1s forwards}
@@ -141,13 +141,13 @@ html.subito .finestra{fill:var(--luce)}
 
 /* Home a fasce: ogni sezione è un foglio a tutta larghezza che si sovrappone al precedente */
 .home-corpo{display:block}
-.fascia{position:relative;padding:34px 0 46px;border-radius:30px 30px 0 0;margin-top:-26px;box-shadow:0 -10px 24px -18px rgba(23,36,27,.35)}
+.fascia{position:relative;padding:38px 0 58px;border-radius:30px 30px 0 0;margin-top:-26px;box-shadow:0 -10px 24px -18px rgba(23,36,27,.35)}
 .fascia:first-child{margin-top:0;border-radius:0;box-shadow:none;padding-top:30px}
 .fascia > .wrap{display:grid;gap:14px}
 .fascia-bacheca{background:var(--rosa)}
 .fascia-notizie{background:#fff}
 .fascia-utile{background:var(--paglia)}
-.fascia-patto{background:var(--bosco);color:#fff;padding-bottom:48px}
+.fascia-patto{background:var(--bosco);color:#fff;padding-top:44px;padding-bottom:56px}
 @media (min-width:900px){.fascia{padding:46px 0 60px}.fascia-patto{padding-bottom:72px}}
 .testa-sez{display:grid;gap:4px;margin-bottom:6px}
 .testa-sez h2{font-size:clamp(1.65rem,6vw,2.1rem);line-height:1.1}
@@ -200,9 +200,10 @@ html.subito .finestra{fill:var(--luce)}
 
 .etichette{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .etichette li{background:var(--prato);color:var(--bosco);font-weight:700;border-radius:999px;padding:.3em .85em;font-size:.95rem}
-.installa{display:flex;align-items:center;gap:12px;background:var(--bosco);color:#fff;border-radius:18px;padding:14px 16px}
+.installa{display:flex;align-items:center;gap:12px;background:#fff;color:var(--inchiostro);border:2px solid var(--luce);border-radius:18px;padding:14px 16px;margin-top:18px}
+.installa > .ico{color:var(--bosco);flex:none}
 .installa p{margin:0;flex:1;font-size:.98rem}
-.installa .chiudi{background:none;border:0;color:#C9D6C2;cursor:pointer;padding:6px}
+.installa .chiudi{background:none;border:0;color:var(--grigio);cursor:pointer;padding:6px}
 
 /* ---------- Viste ---------- */
 .vista{min-height:calc(100svh - var(--barra) - var(--tab))}
@@ -614,7 +615,7 @@ const CONFIG = {
   // Indirizzo dell'app web Google Apps Script (vedi LEGGIMI.md). Vuoto = modalità prova.
   SCRIPT_URL: "",
   // Link di invito al gruppo WhatsApp. Vuoto = il pulsante Gruppo mostra "sta per nascere".
-  WHATSAPP_URL: "https://chat.whatsapp.com/KNepOi7j0ku31iGnW7ySJt",
+  WHATSAPP_URL: "https://chat.whatsapp.com/BauhWuLdGSH5wtpNGFHu5C",
   // Indirizzo email, diviso in due per non farlo trovare ai programmi di spam
   EMAIL_NOME: "gabrattia.adel",
   EMAIL_DOMINIO: "gmail.com",
