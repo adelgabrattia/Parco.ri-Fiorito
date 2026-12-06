@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Parco Ri-Fiorito</title>
-<meta name="description" content="Parco Ri-Fiorito: una comunità che torna a vivere. Bacheca dei vicini, eventi e informazioni utili per i residenti di Parco Fiorito, località Campo Maiuri, San Mango Piemonte.">
-<meta property="og:title" content="Parco Ri-Fiorito">
+<title>Parco ri-Fiorito</title>
+<meta name="description" content="Parco ri-Fiorito: una comunità che torna a vivere. Bacheca dei vicini, eventi e informazioni utili per i residenti di Parco Fiorito, località Campo Maiuri, San Mango Piemonte.">
+<meta property="og:title" content="Parco ri-Fiorito">
 <meta property="og:description" content="Una comunità che torna a vivere. Bacheca dei vicini, eventi e informazioni utili per Parco Fiorito, San Mango Piemonte.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#24452F">
@@ -405,7 +405,7 @@ textarea:focus,input:focus{border-color:var(--bosco);outline:none;box-shadow:0 0
 
 <header class="barra-alta">
   <div class="wrap barra-alta-in">
-    <a class="marchio" href="#home" aria-label="Parco Ri-Fiorito, Home"><img src="icone/favicon-32.png" alt=""><span>Parco Ri-Fiorito</span></a>
+    <a class="marchio" href="#home" aria-label="Parco ri-Fiorito, Home"><img src="icone/favicon-32.png" alt=""><span>Parco ri-Fiorito</span></a>
     <nav class="nav-alta" id="nav-alta" aria-label="Sezioni"></nav>
     <button class="testo-btn" id="btn-testo" type="button" aria-pressed="false" aria-label="Testo più grande">A+</button>
   </div>
@@ -468,7 +468,7 @@ textarea:focus,input:focus{border-color:var(--bosco);outline:none;box-shadow:0 0
         <a class="vai-tutto" href="#utile">Tutti i numeri e i servizi<svg class="ico"><use href="#i-chevron-right"/></svg></a>
         <div class="installa" id="installa" hidden>
           <svg class="ico"><use href="#i-smartphone"/></svg>
-          <p id="installa-testo">Aggiungi Parco Ri-Fiorito alla schermata del telefono.</p>
+          <p id="installa-testo">Aggiungi Parco ri-Fiorito alla schermata del telefono.</p>
           <button class="btn btn-piccolo" id="btn-installa" type="button" hidden>Aggiungi</button>
           <button class="chiudi" id="chiudi-installa" type="button" aria-label="Chiudi"><svg class="ico ico-s"><use href="#i-x"/></svg></button>
         </div>
@@ -554,7 +554,7 @@ textarea:focus,input:focus{border-color:var(--bosco);outline:none;box-shadow:0 0
     </div>
     <div class="tessere" id="tessere-utile"></div>
     <div class="piede">
-      <p><strong>Parco Ri-Fiorito</strong> · Parco Fiorito, località Campo Maiuri, 84090 San Mango Piemonte (SA)</p>
+      <p><strong>Parco ri-Fiorito</strong> · Parco Fiorito, località Campo Maiuri, 84090 San Mango Piemonte (SA)</p>
       <p id="contatto-piede"></p>
     </div>
   </div>
@@ -663,7 +663,7 @@ const SONDAGGIO = {
   opzioni: ["Pulizia del verde tutti insieme", "Tombolata tra vicini", "Passeggiata sui Picentini", "Mercatino del baratto"]
 };
 
-// Messaggi della redazione di Parco Ri-Fiorito: li vedono tutti, in bacheca e in Home.
+// Messaggi della redazione di Parco ri-Fiorito: li vedono tutti, in bacheca e in Home.
 // in_evidenza: true li fissa in cima. link e linkTesto sono facoltativi.
 const MESSAGGI_REDAZIONE = [
   {
@@ -913,7 +913,7 @@ function linkGoogleCalendar(ev){
 }
 function scaricaIcs(ev){
   const esc = s => String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-  const righe = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Parco Ri-Fiorito//IT","BEGIN:VEVENT",
+  const righe = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Parco ri-Fiorito//IT","BEGIN:VEVENT",
     "UID:" + dataCal(ev.inizio) + "@parco-rifiorito", "DTSTAMP:" + dataCal(new Date().toISOString()),
     "DTSTART:" + dataCal(ev.inizio), "DTEND:" + dataCal(ev.fine || ev.inizio),
     "SUMMARY:" + esc(ev.titolo), "DESCRIPTION:" + esc(ev.testo), "LOCATION:" + esc(ev.luogo || ""),
@@ -1105,7 +1105,7 @@ const urgenteRecente = m => cat(m.tipo) === "urgente" && (Date.now() - new Date(
 function ordina(lista){
   return lista.slice().sort((a, b) => (b.in_evidenza - a.in_evidenza) || (urgenteRecente(b) - urgenteRecente(a)) || (new Date(b.data) - new Date(a.data)) || ((Number(b.id) || 0) - (Number(a.id) || 0)));
 }
-const redazione = () => MESSAGGI_REDAZIONE.map((m, i) => ({ id: "r" + (i + 1), nome: "Parco Ri-Fiorito", reazioni: {}, mie: [], risposte: [], ...m,
+const redazione = () => MESSAGGI_REDAZIONE.map((m, i) => ({ id: "r" + (i + 1), nome: "Parco ri-Fiorito", reazioni: {}, mie: [], risposte: [], ...m,
   in_evidenza: !!m.in_evidenza && (!m.fino || Date.now() < new Date(m.fino)), redazione: true }));
 function eNuovo(m){ return ULTIMA_VISITA && new Date(m.data).getTime() > ULTIMA_VISITA && !miei()[m.id]; }
 function badge(tipo, piccolo){
@@ -1554,7 +1554,7 @@ function disegnaNotizie(){
 })();
 
 /* ----- Utile ----- */
-function scriviMail(){ location.href = "mailto:" + CONFIG.EMAIL_NOME + "@" + CONFIG.EMAIL_DOMINIO + "?subject=" + encodeURIComponent("Parco Ri-Fiorito"); }
+function scriviMail(){ location.href = "mailto:" + CONFIG.EMAIL_NOME + "@" + CONFIG.EMAIL_DOMINIO + "?subject=" + encodeURIComponent("Parco ri-Fiorito"); }
 function rifiutiStasera(){
   if (!RACCOLTA.length) return null;
   const domani = fSettimana.format(new Date(Date.now() + 864e5)).toLowerCase();
@@ -1653,7 +1653,7 @@ const descriviMeteo = c => { const t = METEO_CODICI.find(([cc]) => cc.includes(c
   if (installata || memoria.leggi("prf-installa-chiuso", false) || !mobile) return;
   testo.textContent = ios ? "Mettila tra le app: tocca Condividi e poi \"Aggiungi alla schermata Home\"." : "Mettila tra le app: dal menu del browser scegli \"Installa app\".";
   box.hidden = false;
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); richiesta = e; btn.hidden = false; testo.textContent = "Aggiungi Parco Ri-Fiorito tra le app del telefono."; });
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); richiesta = e; btn.hidden = false; testo.textContent = "Aggiungi Parco ri-Fiorito tra le app del telefono."; });
   btn.addEventListener("click", async () => { if (!richiesta) return; richiesta.prompt(); await richiesta.userChoice; richiesta = null; box.hidden = true; });
   $("#chiudi-installa").addEventListener("click", () => { box.hidden = true; memoria.scrivi("prf-installa-chiuso", true); });
   window.addEventListener("appinstalled", () => { box.hidden = true; });
