@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parco Ri-Fiorito</title>
+<meta name="description" content="Parco Ri-Fiorito: una comunità che torna a vivere. Bacheca dei vicini, eventi e informazioni utili per i residenti di Parco Fiorito, località Campo Maiuri, San Mango Piemonte.">
+<meta property="og:title" content="Parco Ri-Fiorito">
+<meta property="og:description" content="Una comunità che torna a vivere. Bacheca dei vicini, eventi e informazioni utili per Parco Fiorito, San Mango Piemonte.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#24452F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icone/favicon-32.png">
+<link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ri-Fiorito">
+<link rel="preload" href="fonts/caprasimo-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function(){ try {
+    if (localStorage.getItem("prf-visto")) document.documentElement.classList.add("subito");
+    if (localStorage.getItem("prf-testo") === "grande") document.documentElement.classList.add("grande");
+  } catch(e){} })();
+</script>
+<style>
+@font-face{font-family:"Caprasimo";src:url("fonts/caprasimo-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("fonts/atkinson-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("fonts/atkinson-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bosco:#24452F; --bosco2:#2D5239; --bosco3:#3A6448;
+  --foglia:#4E7D41; --prato:#DCE7D3; --aria:#F3F6EF;
+  --annurca:#A8282E; --petalo:#E9A3B6; --rosa:#FBEEF1;
+  --luce:#F0B93F; --paglia:#FCF3DA;
+  --whatsapp:#1F7A45;
+  --inchiostro:#17241B; --grigio:#56645A; --bordo:#D3DDCB;
+  --barra:60px; --tab:66px;
+  --sicuro-basso:env(safe-area-inset-bottom,0px); --sicuro-alto:env(safe-area-inset-top,0px);
+  color-scheme: light;
+}
+html.grande{font-size:118.75%}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--barra) + 16px)}
+body{margin:0;background:var(--aria);color:var(--inchiostro);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:1.0625rem;line-height:1.55;
+  padding-top:calc(var(--barra) + var(--sicuro-alto));padding-bottom:calc(var(--tab) + var(--sicuro-basso));transition:background-color .25s}
+body[data-vista="eventi"],body[data-vista="home"]{background:var(--bosco)}
+body[data-vista="bacheca"]{background:var(--rosa)}
+body[data-vista="utile"]{background:var(--paglia)}
+a{color:var(--bosco)}
+:focus-visible{outline:3px solid var(--annurca);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Caprasimo",Georgia,serif;font-weight:400;line-height:1.12;margin:0;color:var(--bosco)}
+h1:focus{outline:none}
+p{margin:0 0 .8em}
+.ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-s{width:18px;height:18px}
+.visto-solo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Barra alta ---------- */
+.barra-alta{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:var(--sicuro-alto);background:rgba(243,246,239,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--bordo)}
+.barra-alta-in{display:flex;align-items:center;gap:8px;height:var(--barra)}
+.marchio{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:"Caprasimo",Georgia,serif;font-size:1.15rem;color:var(--bosco);margin-right:auto;white-space:nowrap}
+.marchio img{width:28px;height:28px}
+.nav-alta{display:none;gap:4px}
+.nav-alta a{display:flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.98rem;color:var(--bosco);padding:.45em .8em;border-radius:999px;position:relative}
+.nav-alta a:hover{background:var(--prato)}
+.nav-alta a[aria-current="page"]{background:var(--bosco);color:#fff}
+.nav-alta a.voce-gruppo{background:var(--whatsapp);color:#fff}
+.testo-btn{border:2px solid var(--bordo);background:#fff;border-radius:999px;min-width:46px;height:40px;font-weight:700;color:var(--bosco);cursor:pointer}
+.testo-btn[aria-pressed="true"]{background:var(--bosco);border-color:var(--bosco);color:#fff}
+.pallino-nuovo{position:absolute;top:4px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--annurca);box-shadow:0 0 0 2px #fff}
+
+/* ---------- Barra in basso (cellulare) ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--bordo);padding-bottom:var(--sicuro-basso);display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--tab) + var(--sicuro-basso))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--grigio);font-size:.78rem;font-weight:700;position:relative;-webkit-tap-highlight-color:transparent}
+.tabbar .bolla{display:grid;place-items:center;width:52px;height:30px;border-radius:999px;transition:background .2s}
+.tabbar a[aria-current="page"]{color:var(--bosco)}
+.tabbar a[aria-current="page"] .bolla{background:var(--prato)}
+.tabbar .voce-gruppo .bolla{background:var(--whatsapp);color:#fff;width:34px;height:34px;border-radius:50%;margin-top:-4px}
+.tabbar .voce-gruppo .bolla .ico{width:20px;height:20px}
+.tabbar .voce-gruppo{color:var(--whatsapp)}
+.tabbar .pallino-nuovo{top:8px;right:calc(50% - 22px)}
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .tabbar{display:none}
+  .nav-alta{display:flex}
+  .marchio span{display:inline}
+}
+
+/* ---------- Pulsanti ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-weight:700;padding:.7em 1.2em;border-radius:999px;border:2px solid var(--bosco);text-decoration:none;cursor:pointer;line-height:1.2;min-height:46px;background:#fff;color:var(--bosco)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-pieno{background:var(--bosco);color:#fff}
+.btn-pieno:hover:not(:disabled){background:#1A3423}
+.btn-chiaro{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
+.btn-chiaro:hover{background:rgba(255,255,255,.1)}
+.btn-wa{background:var(--whatsapp);border-color:var(--whatsapp);color:#fff}
+.btn-piccolo{min-height:40px;padding:.45em .95em;font-size:.95rem}
+.link-freccia{display:inline-flex;align-items:center;gap:2px;font-weight:700;text-decoration:none;color:var(--bosco);font-size:.98rem;white-space:nowrap}
+.link-freccia .ico{width:18px;height:18px}
+.riga-titolo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.riga-titolo h2{font-size:1.5rem}
+
+/* ---------- Home: testata animata ---------- */
+.testata{position:relative;background:linear-gradient(#E1ECD9,#EEF3E9 75%);overflow:hidden}
+.testata-testo{position:relative;z-index:2;padding-top:22px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 16px}
+.testata h1{font-size:clamp(2.3rem,8.5vw,4.4rem);letter-spacing:-.01em}
+.insieme{white-space:nowrap}
+.motto{margin:.2em 0 0;font-size:clamp(1.05rem,2.6vw,1.3rem);flex-basis:100%;opacity:0;animation:appari .7s ease 2.5s forwards}
+.meteo-chip{position:absolute;top:22px;right:16px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);border:1px solid var(--bordo);border-radius:999px;padding:.3em .8em .3em .55em;font-weight:700;text-decoration:none;color:var(--inchiostro);font-size:.95rem}
+.paesaggio{display:block;width:100%;height:clamp(120px,18vw,240px);margin-top:-6px}
+.ri{display:inline-block;max-width:0;opacity:0;overflow:hidden;vertical-align:bottom;white-space:nowrap;animation:ri .9s cubic-bezier(.2,.8,.2,1) 2.1s forwards}
+@keyframes ri{to{max-width:2.4em;opacity:1}}
+@keyframes appari{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.collina{opacity:0;animation:sfuma .8s ease forwards}
+.c1{animation-delay:.05s}.c2{animation-delay:.2s}.c3{animation-delay:.35s}
+@keyframes sfuma{to{opacity:1}}
+.case{transform:translateY(40px);opacity:0;animation:sali .8s cubic-bezier(.2,.8,.2,1) .45s forwards}
+@keyframes sali{to{transform:none;opacity:1}}
+.finestra{fill:#3B4A3F;animation:accendi .4s ease forwards}
+@keyframes accendi{to{fill:var(--luce)}}
+.stelo{stroke-dasharray:60;stroke-dashoffset:60;animation:cresci .55s ease forwards}
+@keyframes cresci{to{stroke-dashoffset:0}}
+.fiore{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:sboccia .5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes sboccia{to{transform:scale(1)}}
+html.subito .ri,html.subito .motto,html.subito .collina,html.subito .case,html.subito .finestra,html.subito .stelo,html.subito .fiore{animation:none!important;opacity:1!important;transform:none!important;max-width:none!important;stroke-dashoffset:0!important}
+html.subito .finestra{fill:var(--luce)}
+@media (prefers-reduced-motion: reduce){
+  .ri,.motto,.collina,.case,.finestra,.stelo,.fiore{animation:none!important;opacity:1!important;transform:none!important;max-width:none!important;stroke-dashoffset:0!important}
+  .finestra{fill:var(--luce)}
+}
+
+.prossimo-strip{display:flex;align-items:center;gap:12px;background:var(--bosco);color:#fff;text-decoration:none;padding:12px 0}
+.prossimo-strip .wrap{display:flex;align-items:center;gap:12px;width:100%}
+.prossimo-strip .data-mini{flex:none;background:#fff;color:var(--bosco);border-radius:10px;text-align:center;line-height:1;padding:6px 9px;min-width:50px}
+.prossimo-strip .data-mini b{display:block;font-family:"Caprasimo",serif;font-size:1.4rem;font-weight:400}
+.prossimo-strip .data-mini span{font-size:.72rem;font-weight:700;text-transform:lowercase}
+.prossimo-strip .cosa{flex:1;min-width:0}
+.prossimo-strip .cosa small{display:block;color:#C9D6C2;font-size:.85rem}
+.prossimo-strip .cosa strong{display:block;font-size:1.02rem;line-height:1.3}
+
+/* Home a fasce: ogni sezione è un foglio a tutta larghezza che si sovrappone al precedente */
+.home-corpo{display:block}
+.fascia{position:relative;padding:34px 0 46px;border-radius:30px 30px 0 0;margin-top:-26px;box-shadow:0 -10px 24px -18px rgba(23,36,27,.35)}
+.fascia:first-child{margin-top:0;border-radius:0;box-shadow:none;padding-top:30px}
+.fascia > .wrap{display:grid;gap:14px}
+.fascia-bacheca{background:var(--rosa)}
+.fascia-notizie{background:#fff}
+.fascia-utile{background:var(--paglia)}
+.fascia-patto{background:var(--bosco);color:#fff;padding-bottom:48px}
+@media (min-width:900px){.fascia{padding:46px 0 60px}.fascia-patto{padding-bottom:72px}}
+.testa-sez{display:grid;gap:4px;margin-bottom:6px}
+.testa-sez h2{font-size:clamp(1.65rem,6vw,2.1rem);line-height:1.1}
+.testa-sez .sottotitolo{margin:0;color:var(--grigio);font-size:1rem}
+.occhiello{display:inline-flex;align-items:center;gap:7px;justify-self:start;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--c-occ,var(--bosco));background:var(--c-occ-sf,rgba(255,255,255,.7));border-radius:999px;padding:.35em .85em .35em .6em}
+.occhiello .ico{width:16px;height:16px}
+.fascia-bacheca{--c-occ:#A23B5D;--c-occ-sf:#fff}
+.fascia-notizie{--c-occ:#2F5D7A;--c-occ-sf:#DDE9F1}
+.fascia-utile{--c-occ:#8A6200;--c-occ-sf:#fff}
+.fascia-patto{--c-occ:var(--paglia);--c-occ-sf:var(--bosco3)}
+.fascia-patto h2{color:#fff}
+.fascia-patto .sottotitolo{color:#D5E2CE}
+.fascia-patto .etichette li{background:var(--bosco3);color:#fff}
+.vai-tutto{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;border-radius:999px;font-weight:700;text-decoration:none;color:var(--bosco);background:rgba(255,255,255,.75);border:2px solid rgba(36,69,47,.14);margin-top:4px}
+.vai-tutto:hover{border-color:var(--bosco)}
+.vai-tutto .ico{width:18px;height:18px}
+.fascia-notizie .vai-tutto{background:var(--aria)}
+@media (min-width:900px){.vai-tutto{justify-self:start;padding:0 22px}}
+.urgenti{display:grid;gap:10px}
+.urgente-card{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--annurca);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--inchiostro)}
+.urgente-card .badge{background:var(--annurca);color:#fff}
+.urgente-card strong{color:var(--annurca)}
+.urgente-card p{margin:.15em 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+.scrivi-barra{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:2px solid #EFCAD5;border-radius:999px;padding:.6em .7em .6em 1.1em;cursor:pointer;text-align:left;color:var(--grigio);font-size:1.02rem}
+.scrivi-barra:hover{border-color:var(--petalo)}
+.scrivi-barra .piu{margin-left:auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bosco);color:#fff}
+.anteprime{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.anteprima{display:grid;grid-template-columns:36px 1fr;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--inchiostro)}
+.anteprima .testa{font-size:.92rem}
+.anteprima p{margin:.1em 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.anteprima .badge{width:36px;height:36px}
+.vuoto-mini{background:#fff;border-radius:14px;padding:14px;color:var(--grigio)}
+
+.tessere{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.tessere{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.tessere{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tessere-mini{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.tessera{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;border-radius:18px;padding:14px;text-decoration:none;color:var(--inchiostro);min-height:118px;border:2px solid transparent;cursor:pointer;text-align:left}
+.tessera:hover{border-color:var(--luce)}
+.tessera .cerchio{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--prato);color:var(--bosco)}
+.tessera.rosso .cerchio{background:#F6DEDF;color:var(--annurca)}
+.tessera.giallo .cerchio{background:#FBE8B8;color:#8A6200}
+.tessera.blu .cerchio{background:#DDE9F1;color:#2F5D7A}
+.tessera b{font-size:1.02rem;line-height:1.2}
+.tessera small{color:var(--grigio);font-size:.9rem;line-height:1.25;margin-top:auto}
+.tessere-mini .tessera{align-items:center;text-align:center;padding:12px 6px;min-height:0;border-radius:16px;gap:6px}
+.tessere-mini .tessera b{font-size:.86rem}
+.tessere-mini .tessera small{display:none}
+
+.etichette{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.etichette li{background:var(--prato);color:var(--bosco);font-weight:700;border-radius:999px;padding:.3em .85em;font-size:.95rem}
+.installa{display:flex;align-items:center;gap:12px;background:var(--bosco);color:#fff;border-radius:18px;padding:14px 16px}
+.installa p{margin:0;flex:1;font-size:.98rem}
+.installa .chiudi{background:none;border:0;color:#C9D6C2;cursor:pointer;padding:6px}
+
+/* ---------- Viste ---------- */
+.vista{min-height:calc(100svh - var(--barra) - var(--tab))}
+.vista-titolo{padding-top:22px}
+.vista-titolo h1{font-size:clamp(2.1rem,6vw,3rem)}
+
+/* Eventi */
+.vista-eventi{color:#EEF3EA;padding-bottom:40px}
+.vista-eventi h1,.vista-eventi h2,.vista-eventi h3{color:#fff}
+.vista-eventi p{color:#DDE6D7}
+.biglietto{display:grid;grid-template-columns:auto 1fr;gap:18px 26px;background:var(--bosco2);border-radius:22px;padding:22px;margin-top:18px}
+.data{background:var(--aria);color:var(--bosco);border-radius:14px;text-align:center;padding:12px 16px;min-width:96px;align-self:start}
+.data .g{font-family:"Caprasimo",serif;font-size:2.8rem;line-height:1}
+.data .m{font-weight:700}
+.data .o{font-size:.9rem;color:var(--grigio)}
+.biglietto h2{font-size:clamp(1.5rem,4vw,2rem);margin-bottom:.35em}
+.dona{display:flex;flex-wrap:wrap;gap:6px;margin:.3em 0 .8em;padding:0;list-style:none}
+.dona li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.2em .75em;font-size:.95rem}
+.nota{font-size:.95rem;color:#C9D6C2!important}
+.azioni-evento{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.riquadro{background:var(--bosco3);border-radius:20px;padding:18px}
+.riquadro h3{font-size:1.25rem;margin-bottom:.35em}
+.sondaggio-opz{display:grid;gap:8px;margin-top:.5em}
+.opz{position:relative;text-align:left;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);border-radius:12px;padding:.6em .9em;cursor:pointer;color:#fff;overflow:hidden;min-height:46px}
+.opz:hover:not(:disabled){border-color:#fff}
+.opz:disabled{cursor:default}
+.opz .barretta{position:absolute;inset:0 auto 0 0;background:rgba(240,185,63,.3);width:0;transition:width .6s ease}
+.opz .et{position:relative;display:flex;justify-content:space-between;gap:12px}
+.opz.mia{border-color:var(--luce)}
+.idee{list-style:none;margin:.5em 0 0;padding:0;display:grid;gap:8px}
+.idee li{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
+.idee .quanti{display:block;font-size:.9rem;color:#C9D6C2}
+.passate{display:grid;gap:12px;margin-top:12px}
+.resoconto{background:var(--bosco2);border-radius:18px;padding:16px 18px;border-left:6px solid var(--luce)}
+.resoconto .quando-ev{font-size:.9rem;color:#C9D6C2}
+.resoconto .numero{display:inline-block;margin:.3em 0;background:var(--luce);color:var(--inchiostro);font-weight:700;border-radius:999px;padding:.2em .8em}
+.sezione-eventi{margin-top:30px}
+
+/* Bacheca */
+.vista-bacheca{padding-bottom:96px}
+.filtri{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin:10px -16px 6px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.filtri::-webkit-scrollbar{display:none}
+.filtri button{flex:none;display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #EFCAD5;border-radius:999px;padding:.35em .85em;font-weight:700;font-size:.95rem;cursor:pointer;color:var(--bosco)}
+.filtri button .ico{width:17px;height:17px;color:var(--c,var(--bosco))}
+.filtri button[aria-pressed="true"]{background:var(--bosco);border-color:var(--bosco);color:#fff}
+.filtri button[aria-pressed="true"] .ico{color:#fff}
+.prova{background:#FFF6DD;border:1px solid #EBCB78;border-radius:12px;padding:8px 12px;font-size:.92rem;margin:12px 0 0}
+.info-nuovi{font-weight:700;color:var(--annurca);margin:4px 0 8px;font-size:.95rem}
+.messaggi{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;background:#fff;border-radius:18px;padding:14px 14px 10px}
+.msg.urgente-in-cima{border:2px solid var(--annurca)}
+.msg.evidenza{box-shadow:0 0 0 2px var(--luce)}
+.badge{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c-chiaro);color:var(--c)}
+.badge .ico{width:20px;height:20px}
+.testa{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;line-height:1.3}
+.chi{font-weight:700;color:var(--bosco)}
+.quando{color:var(--grigio);font-size:.88rem}
+.cat-et{font-size:.8rem;font-weight:700;color:var(--c)}
+.etic{font-size:.78rem;font-weight:700;border-radius:999px;padding:.05em .55em}
+.etic.nuovo{background:var(--annurca);color:#fff}
+.etic.fissato{background:var(--luce);color:var(--inchiostro)}
+.corpo{margin:.3em 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.mod{color:var(--grigio);font-size:.85rem;font-style:italic}
+.progresso{margin:.6em 0 .1em;font-size:.9rem;color:var(--grigio)}
+.progresso .tubo{height:7px;background:#F1E4C2;border-radius:999px;margin-top:4px;overflow:hidden}
+.progresso .tubo i{display:block;height:100%;background:var(--luce);border-radius:999px}
+.progresso.pronta{color:var(--foglia);font-weight:700}
+.gesti{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:.5em}
+.reaz{display:inline-flex;align-items:center;gap:.3em;background:var(--aria);border:2px solid transparent;border-radius:999px;padding:.2em .7em;cursor:pointer;font-size:.93rem;min-height:36px}
+.reaz[aria-pressed="true"]{border-color:var(--bosco);background:#fff}
+.reaz .n{font-weight:700}
+.link-btn{background:none;border:0;padding:.3em .55em;cursor:pointer;color:var(--bosco);font-weight:700;font-size:.92rem;min-height:36px}
+.link-btn:hover{text-decoration:underline}
+.link-btn.lieve{color:var(--grigio);font-weight:400;margin-left:auto}
+.mio-tempo{color:var(--annurca);font-size:.88rem;font-weight:700}
+.risposte{list-style:none;margin:.6em 0 0;padding:0 0 0 12px;border-left:3px solid var(--rosa);display:grid;gap:8px}
+.risposte .msg{grid-template-columns:minmax(0,1fr);background:var(--aria);padding:10px 12px;border-radius:14px}
+.risposte .msg .badge{display:none}
+.form-risposta,.modifica-box{margin-top:.6em;display:grid;gap:8px}
+.riga{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea,input[type=text]{width:100%;font:inherit;font-size:1.02rem;padding:.65em .8em;border:2px solid var(--bordo);border-radius:12px;background:#fff;color:var(--inchiostro)}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--bosco);outline:none;box-shadow:0 0 0 3px rgba(36,69,47,.16)}
+.esito{min-height:1.3em;font-weight:700;margin:0;font-size:.95rem}
+.esito.errore{color:var(--annurca)}
+.altri{margin-top:12px;text-align:center}
+.nota-piccola{font-size:.9rem;color:var(--grigio);margin-top:18px;text-align:center}
+.nota-piccola a{color:var(--grigio)}
+
+/* Colori delle categorie */
+.cat-urgente{--c:#A8282E;--c-chiaro:#F6DEDF}
+.cat-animali{--c:#A35A12;--c-chiaro:#F6E5D3}
+.cat-presto{--c:#3E6E33;--c-chiaro:#DCEBD5}
+.cat-comune{--c:#2F5D7A;--c-chiaro:#DDE9F1}
+.cat-proposta{--c:#8A6200;--c-chiaro:#FBE8B8}
+.cat-chiacchiere{--c:#A23B5D;--c-chiaro:#F8DDE6}
+
+/* Utile */
+.vista-utile{padding-bottom:40px}
+.meteo{background:#fff;border-radius:22px;padding:16px 18px;margin:16px 0 14px}
+.meteo-ora{display:flex;align-items:center;gap:12px}
+.meteo-ora .ico{width:44px;height:44px;color:#8A6200;stroke-width:1.6}
+.meteo-ora .gradi{font-family:"Caprasimo",serif;font-size:2.4rem;line-height:1;color:var(--bosco)}
+.meteo-ora .descr{line-height:1.3}
+.meteo-ora .descr small{display:block;color:var(--grigio)}
+.meteo-giorni{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.meteo-giorni li{background:var(--paglia);border-radius:14px;padding:8px;text-align:center;font-size:.92rem}
+.meteo-giorni .ico{width:26px;height:26px;color:#8A6200;display:block;margin:4px auto}
+.avviso-meteo{display:flex;gap:8px;align-items:flex-start;background:#FBE8B8;border-radius:12px;padding:8px 12px;margin-top:10px;font-size:.95rem}
+.link-allerta{display:inline-block;margin-top:10px;font-weight:700;font-size:.95rem}
+.fonte{font-size:.85rem;color:var(--grigio);margin:10px 0 0}
+.fonte a{color:var(--grigio)}
+.piede{margin-top:26px;font-size:.92rem;color:var(--grigio);text-align:center}
+.piede p{margin:.15em 0}
+
+/* Notizie */
+.vista-notizie{padding-bottom:96px}
+.avvertenza{display:flex;gap:8px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px 12px;font-size:.92rem;color:var(--grigio);margin:14px 0 4px}
+.avvertenza .ico{margin-top:2px;color:var(--bosco)}
+.notizie{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.notizia{background:#fff;border-radius:18px;padding:14px 16px;border-top:4px solid var(--c)}
+.notizia .testa{gap:4px 10px}
+.notizia .tipo-n{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;font-weight:700;color:var(--c)}
+.notizia .tipo-n .ico{width:15px;height:15px}
+.notizia h3{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-weight:700;font-size:1.08rem;line-height:1.3;margin:.25em 0 .2em;color:var(--inchiostro)}
+.notizia p{margin:0 0 .5em}
+.notizia .quando-n{display:inline-block;background:var(--c-chiaro);color:var(--c);font-weight:700;border-radius:999px;padding:.1em .7em;font-size:.88rem;margin-bottom:.4em}
+.notizia .piede-n{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.92rem}
+.notizia .piede-n a{font-weight:700}
+.tipo-notizia{--c:#2F5D7A;--c-chiaro:#DDE9F1}
+.tipo-evento{--c:#3E6E33;--c-chiaro:#DCEBD5}
+.tipo-intervento{--c:#A35A12;--c-chiaro:#F6E5D3}
+.notizie-mini .notizia{padding:10px 14px}
+.notizie-mini .notizia p,.notizie-mini .notizia .piede-n{display:none}
+.notizie-mini a.notizia{display:block;text-decoration:none;color:inherit}
+
+/* Pulsante tondo per scrivere */
+.fab{position:fixed;right:16px;bottom:calc(var(--tab) + var(--sicuro-basso) + 16px);z-index:35;width:60px;height:60px;border-radius:50%;border:0;background:var(--bosco);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(23,36,27,.28)}
+.fab .ico{width:26px;height:26px}
+@media (min-width:900px){.fab{display:none}}
+
+/* Fogli (finestre) */
+.velo{position:fixed;inset:0;z-index:60;background:rgba(23,36,27,.45)}
+.foglio{position:fixed;z-index:61;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + var(--sicuro-basso));animation:su .25s ease}
+@keyframes su{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:700px){.foglio{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);border-radius:22px;animation:none}}
+.foglio-testa{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.foglio-testa h2{font-size:1.5rem}
+.chiudi-x{background:var(--aria);border:0;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+.scelte{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;margin:0 0 12px;padding:0;min-width:0}
+.scelte legend{font-weight:700;margin-bottom:6px;padding:0}
+.scelta{position:relative}
+.scelta input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.scelta > span{display:flex;gap:8px;align-items:flex-start;border:2px solid var(--bordo);border-radius:14px;padding:8px 10px;cursor:pointer;height:100%;min-width:0}
+.scelta > span > span{min-width:0}
+.scelta .ico{width:20px;height:20px;color:var(--c);margin-top:2px}
+.scelta b{display:block;font-size:.95rem;line-height:1.2}
+.scelta small{display:block;color:var(--grigio);font-size:.8rem;line-height:1.25}
+.scelta input:checked + span{border-color:var(--c);background:var(--c-chiaro)}
+.scelta input:focus-visible + span{outline:3px solid var(--annurca);outline-offset:2px}
+.campo{margin-bottom:10px}
+.campo label{font-weight:700;display:block;margin-bottom:4px}
+.aiuto{font-weight:400;color:var(--grigio);font-size:.88rem}
+.contatore{text-align:right;font-size:.85rem;color:var(--grigio)}
+.trappola{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.foglio-piede{font-size:.85rem;color:var(--grigio);margin:8px 0 0}
+.foglio-piccolo{max-width:460px}
+.foglio-piccolo p{font-size:1.05rem}
+
+.elenco-numeri{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.riga-numero{display:flex;align-items:center;gap:12px;background:var(--aria);border-radius:16px;padding:10px 10px 10px 14px}
+.rn-testo{flex:1;min-width:0;line-height:1.3}
+.rn-testo small{display:block;color:var(--grigio);font-size:.88rem}
+.btn-chiama{flex:none;display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--bosco);color:var(--bosco);border-radius:999px;padding:.5em .95em;font-weight:700;text-decoration:none;min-height:46px;white-space:nowrap}
+.riga-numero.principale{padding:14px 12px 14px 16px}
+.riga-numero.principale .rn-testo b{font-size:1.1rem}
+.riga-numero.principale .btn-chiama{font-size:1.2rem;padding:.55em 1.1em;color:#fff}
+.riga-numero.principale.rosso{background:#F6DEDF}
+.riga-numero.principale.rosso .btn-chiama{background:var(--annurca);border-color:var(--annurca)}
+.riga-numero.principale.verde{background:var(--prato)}
+.riga-numero.principale.verde .btn-chiama{background:var(--bosco)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab) + var(--sicuro-basso) + 90px);z-index:70;background:var(--inchiostro);color:#fff;border-radius:999px;padding:.6em 1.1em;font-weight:700;font-size:.95rem;max-width:calc(100vw - 32px);text-align:center}
+@media (min-width:900px){.toast{bottom:28px}}
+
+@media (max-width:700px){
+  .biglietto{grid-template-columns:1fr;padding:18px}
+  .data{display:flex;gap:10px;align-items:baseline;text-align:left;padding:8px 12px}
+  .data .g{font-size:2rem}
+  .due{grid-template-columns:1fr}
+  .meteo-chip{position:static;margin-top:6px}
+  .testata-testo{display:block}
+}
+@media (max-width:380px){ .scelte{grid-template-columns:1fr} }
+</style>
+</head>
+<body data-vista="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Icone Lucide, licenza ISC, https://lucide.dev --><symbol id="i-newspaper" viewBox="0 0 24 24"><path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" /></symbol><symbol id="i-construction" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="8" rx="1" /> <path d="M17 14v7" /> <path d="M7 14v7" /> <path d="M17 3v3" /> <path d="M7 3v3" /> <path d="M10 14 2.3 6.3" /> <path d="m14 6 7.7 7.7" /> <path d="m8 6 8 8" /></symbol><symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" /></symbol><symbol id="i-flower-2" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /> <circle cx="12" cy="8" r="2" /> <path d="M12 10v12" /> <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z" /> <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-toolbox" viewBox="0 0 24 24"><path d="M16 12v4" /> <path d="M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" /> <path d="M17 6a2 2 0 011.414.586l3 3A2 2 0 0122 11v8a2 2 0 01-2 2H4a2 2 0 01-2-2v-8a2 2 0 01.586-1.414l3-3A2 2 0 017 6z" /> <path d="M2 14h20" /> <path d="M8 12v4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-paw-print" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2" /> <circle cx="18" cy="8" r="2" /> <circle cx="20" cy="16" r="2" /> <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" /></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6" /> <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /> <path d="M21 12h1" /> <path d="M18.5 4.5 18 5" /> <path d="M2 12h1" /> <path d="M12 2v1" /> <path d="m4.929 4.929.707.707" /> <path d="M12 12v6" /></symbol><symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z" /></symbol><symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5" /> <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12" /> <path d="m14 16-3 3 3 3" /> <path d="M8.293 13.596 7.196 9.5 3.1 10.598" /> <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843" /> <path d="m13.378 9.633 4.096 1.098 1.097-4.096" /></symbol><symbol id="i-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /> <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M4 18v2" /> <path d="M20 18v2" /> <path d="M12 4v9" /></symbol><symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /></symbol><symbol id="i-church" viewBox="0 0 24 24"><path d="M10 9h4" /> <path d="M12 7v5" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="m18 9 3.52 2.147a1 1 0 0 1 .48.854V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6.999a1 1 0 0 1 .48-.854L6 9" /> <path d="M6 21V7a1 1 0 0 1 .376-.782l5-3.999a1 1 0 0 1 1.249.001l5 4A1 1 0 0 1 18 7v14" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol><symbol id="i-cloud-rain" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M16 14v6" /> <path d="M8 14v6" /> <path d="M12 16v6" /></symbol><symbol id="i-cloud-sun" viewBox="0 0 24 24"><path d="M12 2v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="M20 12h2" /> <path d="m19.07 4.93-1.41 1.41" /> <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" /> <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" /></symbol><symbol id="i-cloud-lightning" viewBox="0 0 24 24"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" /> <path d="m13 12-3 5h4l-3 5" /></symbol><symbol id="i-cloud-fog" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M16 17H7" /> <path d="M17 21H9" /></symbol><symbol id="i-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18" /> <path d="M10 4 8.75 6.5 6 6" /> <path d="m14 20 1.25-2.5L18 18" /> <path d="m14 4 1.25 2.5L18 6" /> <path d="m17 21-3-6h-4" /> <path d="m17 3-3 6 1.5 3" /> <path d="M2 12h6.5L10 9" /> <path d="m20 10-1.5 2 1.5 2" /> <path d="M22 12h-6.5L14 15" /> <path d="m4 10 1.5 2L4 14" /> <path d="m7 21 3-6-1.5-3" /> <path d="m7 3 3 6h4" /></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol><symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M16 18h6" /> <path d="M16 2v3" /> <path d="M19 15v6" /> <path d="M21 11.5V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h8.3" /> <path d="M3 9h18" /> <path d="M8 2v3" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-reply" viewBox="0 0 24 24"><path d="M20 18v-2a4 4 0 0 0-4-4H4" /> <path d="m9 17-5-5 5-5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /></symbol><symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M12 13v7a2 2 0 0 0 4 0" /> <path d="M12 2v2" /> <path d="M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol></svg>
+
+<header class="barra-alta">
+  <div class="wrap barra-alta-in">
+    <a class="marchio" href="#home" aria-label="Parco Ri-Fiorito, Home"><img src="icone/favicon-32.png" alt=""><span>Parco Ri-Fiorito</span></a>
+    <nav class="nav-alta" id="nav-alta" aria-label="Sezioni"></nav>
+    <button class="testo-btn" id="btn-testo" type="button" aria-pressed="false" aria-label="Testo più grande">A+</button>
+  </div>
+</header>
+
+<!-- ===================== HOME ===================== -->
+<section class="vista" id="v-home" data-vista="home" aria-labelledby="t-home">
+  <div class="testata">
+    <div class="wrap testata-testo">
+      <h1 id="t-home" tabindex="-1">Parco <span class="insieme"><span class="ri">Ri-</span>Fiorito</span></h1>
+      <p class="motto">Una comunità che torna a vivere.</p>
+      <a class="meteo-chip" id="meteo-chip" href="#utile" hidden></a>
+    </div>
+    <svg class="paesaggio" viewBox="0 630 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <path class="collina c1" d="M0 560 C200 470 360 500 520 455 C700 405 860 470 1020 430 C1180 390 1320 430 1440 400 L1440 900 L0 900Z" fill="#C7D8BC"/>
+      <path class="collina c2" d="M0 650 C240 590 420 620 640 585 C880 548 1080 600 1440 560 L1440 900 L0 900Z" fill="#9DBE8B"/>
+      <path class="collina c3" d="M0 740 C300 705 560 712 800 700 C1040 688 1250 700 1440 690 L1440 900 L0 900Z" fill="#5E8C4F"/>
+      <g id="case" class="case"></g>
+      <rect x="0" y="806" width="1440" height="94" fill="#476F3B"/>
+      <g id="fiori"></g>
+    </svg>
+  </div>
+  <a class="prossimo-strip" id="prossimo" href="#eventi" hidden></a>
+
+  <div class="home-corpo">
+    <section class="fascia fascia-bacheca" aria-labelledby="h-bacheca">
+      <div class="wrap">
+        <header class="testa-sez">
+          <span class="occhiello"><svg class="ico"><use href="#i-message-circle"/></svg>Bacheca</span>
+          <h2 id="h-bacheca">Cosa si dice nel parco</h2>
+          <p class="sottotitolo">Avvisi, richieste e idee dei vicini.</p>
+        </header>
+        <button class="scrivi-barra" type="button" data-scrivi>Scrivi ai vicini…<span class="piu"><svg class="ico ico-s"><use href="#i-plus"/></svg></span></button>
+        <div class="urgenti" id="home-urgenti" hidden></div>
+        <ul class="anteprime" id="home-messaggi"></ul>
+        <a class="vai-tutto" href="#bacheca">Apri tutta la bacheca<svg class="ico"><use href="#i-chevron-right"/></svg></a>
+      </div>
+    </section>
+
+    <section class="fascia fascia-notizie" id="home-notizie-blocco" aria-labelledby="h-notizie" hidden>
+      <div class="wrap">
+        <header class="testa-sez">
+          <span class="occhiello"><svg class="ico"><use href="#i-newspaper"/></svg>Notizie</span>
+          <h2 id="h-notizie">Da San Mango</h2>
+          <p class="sottotitolo">Avvisi e iniziative dal paese, sempre con la fonte.</p>
+        </header>
+        <ul class="notizie notizie-mini" id="home-notizie"></ul>
+        <a class="vai-tutto" href="#notizie">Tutte le notizie<svg class="ico"><use href="#i-chevron-right"/></svg></a>
+      </div>
+    </section>
+
+    <section class="fascia fascia-utile" aria-labelledby="h-utile">
+      <div class="wrap">
+        <header class="testa-sez">
+          <span class="occhiello"><svg class="ico"><use href="#i-toolbox"/></svg>Utile</span>
+          <h2 id="h-utile">A portata di mano</h2>
+          <p class="sottotitolo">Numeri e servizi, a un tocco.</p>
+        </header>
+        <div class="tessere tessere-mini" id="home-utile"></div>
+        <a class="vai-tutto" href="#utile">Tutti i numeri e i servizi<svg class="ico"><use href="#i-chevron-right"/></svg></a>
+        <div class="installa" id="installa" hidden>
+          <svg class="ico"><use href="#i-smartphone"/></svg>
+          <p id="installa-testo">Aggiungi Parco Ri-Fiorito alla schermata del telefono.</p>
+          <button class="btn btn-piccolo" id="btn-installa" type="button" hidden>Aggiungi</button>
+          <button class="chiudi" id="chiudi-installa" type="button" aria-label="Chiudi"><svg class="ico ico-s"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="fascia fascia-patto" aria-labelledby="h-patto">
+      <div class="wrap">
+        <header class="testa-sez">
+          <span class="occhiello"><svg class="ico"><use href="#i-handshake"/></svg>Il nostro patto</span>
+          <h2 id="h-patto">Rifioriamo insieme</h2>
+          <p class="sottotitolo">Parco Fiorito è qui da quarant'anni. Adesso lo facciamo rifiorire, insieme.</p>
+        </header>
+        <ul class="etichette" aria-label="Il nostro patto">
+          <li>Niente politica né schieramenti</li>
+          <li>Si propone, non solo ci si lamenta</li>
+          <li>Ognuno partecipa come può</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ===================== EVENTI ===================== -->
+<section class="vista vista-eventi" id="v-eventi" data-vista="eventi" aria-labelledby="t-eventi" hidden>
+  <div class="wrap vista-titolo">
+    <h1 id="t-eventi" tabindex="-1">Eventi</h1>
+    <div id="elenco-eventi"></div>
+    <div class="due">
+      <div class="riquadro" id="blocco-sondaggio" hidden>
+        <h3 id="sondaggio-domanda"></h3>
+        <p id="sondaggio-nota" style="margin:0;font-size:.95rem"></p>
+        <div class="sondaggio-opz" id="sondaggio-opz"></div>
+      </div>
+      <div class="riquadro">
+        <h3>Idee in preparazione</h3>
+        <p id="idee-spiega" style="font-size:.95rem;margin:0"></p>
+        <ul class="idee" id="idee"></ul>
+        <button class="btn btn-chiaro btn-piccolo" type="button" data-scrivi="proposta" style="margin-top:12px">Proponi un'idea</button>
+      </div>
+    </div>
+    <div class="sezione-eventi" id="blocco-passate" hidden>
+      <h2 style="font-size:1.5rem">Com'è andata</h2>
+      <div class="passate" id="elenco-passate"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BACHECA ===================== -->
+<section class="vista vista-bacheca" id="v-bacheca" data-vista="bacheca" aria-labelledby="t-bacheca" hidden>
+  <div class="wrap vista-titolo">
+    <div class="riga-titolo"><h1 id="t-bacheca" tabindex="-1">Bacheca</h1><button class="btn btn-pieno btn-piccolo" type="button" data-scrivi><svg class="ico ico-s"><use href="#i-pencil"/></svg>Scrivi ai vicini</button></div>
+    <p class="prova" id="avviso-prova" hidden>Modalità prova: i messaggi restano su questo dispositivo finché la bacheca non viene collegata al Foglio Google.</p>
+    <div class="filtri" id="filtri" role="group" aria-label="Mostra solo"></div>
+    <p class="info-nuovi" id="conta-nuovi" hidden></p>
+    <ul class="messaggi" id="messaggi"></ul>
+    <div class="altri"><button class="btn btn-piccolo" id="btn-altri" type="button" hidden>Mostra altri messaggi</button></div>
+    <p class="nota-piccola">I messaggi sono visibili a tutti. Per farne togliere uno, <a href="#" data-email>scrivici</a>.</p>
+  </div>
+</section>
+
+<!-- ===================== NOTIZIE ===================== -->
+<section class="vista vista-notizie" id="v-notizie" data-vista="notizie" aria-labelledby="t-notizie" hidden>
+  <div class="wrap vista-titolo">
+    <h1 id="t-notizie" tabindex="-1">Notizie da San Mango</h1>
+    <p class="avvertenza"><svg class="ico ico-s"><use href="#i-info"/></svg><span>Sintesi di articoli e avvisi trovati sul web, raccolte in automatico due volte a settimana. Verifica sempre la fonte. Hai visto un errore? Correggilo con un tocco.</span></p>
+    <div class="filtri" id="filtri-notizie" role="group" aria-label="Mostra solo"></div>
+    <ul class="notizie" id="elenco-notizie"></ul>
+    <p class="nota-piccola" id="notizie-aggiornate"></p>
+  </div>
+</section>
+
+<!-- ===================== UTILE ===================== -->
+<section class="vista vista-utile" id="v-utile" data-vista="utile" aria-labelledby="t-utile" hidden>
+  <div class="wrap vista-titolo">
+    <h1 id="t-utile" tabindex="-1">Utile</h1>
+    <div class="meteo" id="meteo" aria-live="polite">
+      <div class="meteo-ora" id="meteo-ora"><svg class="ico"><use href="#i-cloud-sun"/></svg><div class="descr"><b>Meteo a Campo Maiuri</b><small id="meteo-stato">Caricamento delle previsioni…</small></div></div>
+      <ol class="meteo-giorni" id="meteo-giorni" hidden></ol>
+      <div class="avviso-meteo" id="meteo-avviso" hidden></div>
+      <a class="link-allerta" id="link-allerta" href="https://bollettinimeteo.regione.campania.it/">Allerte ufficiali della Protezione civile della Campania</a>
+      <p class="fonte">San Mango rientra nella zona di allerta 3 (Monti Picentini). Previsioni: <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+    </div>
+    <div class="tessere" id="tessere-utile"></div>
+    <div class="piede">
+      <p><strong>Parco Ri-Fiorito</strong> · Parco Fiorito, località Campo Maiuri, 84090 San Mango Piemonte (SA)</p>
+      <p id="contatto-piede"></p>
+    </div>
+  </div>
+</section>
+
+<button class="fab" id="fab" type="button" data-scrivi aria-label="Scrivi ai vicini"><svg class="ico"><use href="#i-pencil"/></svg></button>
+<nav class="tabbar" id="tabbar" aria-label="Navigazione"></nav>
+
+<!-- ===================== Finestre ===================== -->
+<div class="velo" id="velo" hidden></div>
+
+<div class="foglio" id="foglio-scrivi" role="dialog" aria-modal="true" aria-labelledby="fs-titolo" hidden>
+  <div class="foglio-testa"><h2 id="fs-titolo">Scrivi ai vicini</h2><button class="chiudi-x" type="button" data-chiudi aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <form id="form-bacheca" novalidate>
+    <fieldset class="scelte" id="scelte"><legend>Di che cosa si tratta?</legend></fieldset>
+    <div class="campo">
+      <label for="b-testo">Messaggio</label>
+      <textarea id="b-testo" maxlength="500" required aria-describedby="b-conta"></textarea>
+      <div class="contatore" id="b-conta">0 / 500</div>
+    </div>
+    <div class="campo">
+      <label for="b-nome">Nome <span class="aiuto">(facoltativo)</span></label>
+      <input id="b-nome" type="text" maxlength="30" autocomplete="given-name">
+      <p class="aiuto" id="b-anonimo" style="margin:.3em 0 0">Se lo lasci vuoto comparirai con il nome di un fiore.</p>
+    </div>
+    <div class="trappola" aria-hidden="true"><label for="b-sito">Lascia vuoto</label><input id="b-sito" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn btn-pieno" type="submit" style="width:100%">Pubblica</button>
+    <p class="esito" id="b-esito" role="status" aria-live="polite"></p>
+    <p class="foglio-piede">Visibile a tutti. Potrai modificarlo per un minuto. Non scrivere dati personali tuoi o di altri.</p>
+  </form>
+</div>
+
+<div class="foglio foglio-piccolo" id="foglio-chiedi" role="alertdialog" aria-modal="true" aria-labelledby="fc-testo" hidden>
+  <p id="fc-testo"></p>
+  <div class="riga" style="justify-content:flex-end"><button class="btn btn-piccolo" type="button" id="fc-no">Annulla</button><button class="btn btn-pieno btn-piccolo" type="button" id="fc-si">Conferma</button></div>
+</div>
+
+<div class="foglio foglio-piccolo" id="foglio-numeri" role="dialog" aria-modal="true" aria-labelledby="fn-titolo" hidden>
+  <div class="foglio-testa"><h2 id="fn-titolo"></h2><button class="chiudi-x" type="button" data-chiudi aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <p id="fn-intro"></p>
+  <ul class="elenco-numeri" id="fn-elenco"></ul>
+  <p class="foglio-piede" id="fn-piede"></p>
+</div>
+
+<div class="foglio foglio-piccolo" id="foglio-gruppo" role="dialog" aria-modal="true" aria-labelledby="fg-titolo" hidden>
+  <div class="foglio-testa"><h2 id="fg-titolo">Il gruppo WhatsApp</h2><button class="chiudi-x" type="button" data-chiudi aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <p>Il gruppo dei vicini di Parco Fiorito sta per nascere. Appena è pronto, da qui entri con un tocco.</p>
+  <p class="aiuto">Intanto puoi scrivere in bacheca.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* ============================================================
+   IMPOSTAZIONI: modifica solo questa parte
+   ============================================================ */
+const CONFIG = {
+  // Indirizzo dell'app web Google Apps Script (vedi LEGGIMI.md). Vuoto = modalità prova.
+  SCRIPT_URL: "",
+  // Link di invito al gruppo WhatsApp. Vuoto = il pulsante Gruppo mostra "sta per nascere".
+  WHATSAPP_URL: "https://chat.whatsapp.com/KNepOi7j0ku31iGnW7ySJt",
+  // Indirizzo email, diviso in due per non farlo trovare ai programmi di spam
+  EMAIL_NOME: "gabrattia.adel",
+  EMAIL_DOMINIO: "gmail.com",
+  // Indirizzo pubblico della pagina, usato nei messaggi di condivisione
+  URL_PAGINA: "https://adelgabrattia.github.io/Parco.ri-Fiorito/",
+  // Quanti "Ci sto" servono perché una proposta diventi un'idea in preparazione
+  SOGLIA_IDEA: 10,
+  // Per quante ore un avviso urgente resta in cima
+  ORE_URGENTE: 48,
+  CONTATTO: "Per informazioni: Adel, tel. [numero]",
+  // Posizione del parco per il meteo
+  LAT: 40.6913, LON: 14.8536
+};
+
+// Gli eventi. Quelli passati finiscono da soli in "Com'è andata": riempi resoconto e risultato.
+const EVENTI = [
+  {
+    titolo: "Borghi d'Autore: terra, voce e memoria",
+    inizio: "2026-12-07T18:00:00+01:00",
+    fine: "2026-12-07T20:00:00+01:00",
+    luogo: "Aula consiliare, Palazzo municipale, via Roma, San Mango Piemonte",
+    ritrovo: "Aula consiliare del Comune, via Roma",
+    organizzatore: "Pro Loco San Mango Piemonte",
+    esterno: true, // evento di altri: quando passa non compare in "Com'è andata"
+    testo: "La Pro Loco presenta la 4ª edizione della rassegna premio con il convegno \"Il borgo tra patrimonio e comunità\", con il prof. Vincenzo Esposito dell'Università di Salerno. A seguire la consegna degli attestati di merito ad animatori, ambasciatori e custodi di borghi. Tutta la cittadinanza è invitata."
+  },
+  {
+    titolo: "Il Natale bussa alla tua porta",
+    inizio: "2026-12-23T16:00:00+01:00",
+    fine: "2026-12-23T17:30:00+01:00",
+    luogo: "Fermata dell'autobus di Parco Fiorito, località Campo Maiuri, San Mango Piemonte",
+    ritrovo: "davanti alla fermata dell'autobus di Parco Fiorito",
+    testo: "Si parte con la benedizione di don Carlo, aperta a tutti: grandi, piccoli e vicini di ogni parco. Poi i bambini passano casa per casa a cantare i canti di Natale, e chi vuole li accompagna. Con la Pro Loco raccogliamo alimenti per chi ne ha più bisogno durante le feste.",
+    dona: ["Pasta e riso", "Legumi e pelati", "Olio", "Tonno", "Panettone o pandoro", "Biscotti"],
+    nota: "Solo prodotti confezionati, con etichetta e non scaduti.",
+    risultato: "",   // per esempio: "80 kg di alimenti raccolti"
+    resoconto: ""    // per esempio: "Venti bambini, sei vie, una mensa felice. Grazie a tutti!"
+  }
+];
+
+// Il sondaggio del momento. Per toglierlo: const SONDAGGIO = null;
+const SONDAGGIO = {
+  id: "gennaio-2027",
+  domanda: "Quale iniziativa vorresti a gennaio?",
+  opzioni: ["Pulizia del verde tutti insieme", "Tombolata tra vicini", "Passeggiata sui Picentini", "Mercatino del baratto"]
+};
+
+// Messaggi della redazione di Parco Ri-Fiorito: li vedono tutti, in bacheca e in Home.
+// in_evidenza: true li fissa in cima. link e linkTesto sono facoltativi.
+const MESSAGGI_REDAZIONE = [
+  {
+    data: "2026-12-06T10:55:00+01:00", tipo: "chiacchiere", in_evidenza: true, fino: "2026-12-07T20:00:00+01:00",
+    testo: "Domani, lunedì 7 dicembre alle 18:00, la Pro Loco presenta la 4ª edizione di Borghi d'Autore nell'aula consiliare del Comune, in via Roma: un convegno su borgo, patrimonio e comunità e la consegna degli attestati ai custodi dei borghi. È aperto a tutti: andiamoci anche da Parco Fiorito!",
+    link: "#eventi", linkTesto: "Tutti i dettagli"
+  },
+  {
+    data: "2026-12-06T10:30:00+01:00", tipo: "chiacchiere", in_evidenza: true,
+    testo: "Mercoledì 23 dicembre alle 16:00 ci vediamo davanti alla fermata dell'autobus di Parco Fiorito: don Carlo benedice il parco e chi c'è, poi i bambini partono con i canti di Natale casa per casa. Con la Pro Loco raccogliamo alimenti confezionati per chi ne ha più bisogno. Siete tutti invitati!",
+    link: "#eventi", linkTesto: "Tutti i dettagli"
+  },
+  {
+    data: "2026-12-04T12:00:00+01:00", tipo: "urgente",
+    testo: "Venerdì 4 dicembre Ausino ha sospeso l'acqua su tutto il territorio di San Mango per una perdita a Giffoni Sei Casali, con ripristino previsto entro le 2 di notte. Se ti manca ancora l'acqua, il numero verde guasti di Ausino è 800 194026, attivo 24 ore su 24.",
+    link: "#n-2026-12-04-acqua-ausino", linkTesto: "Leggi la notizia"
+  }
+];
+
+// Le tessere della sezione Utile. Le prime quattro compaiono anche nella Home.
+const CALENDARIO_RIFIUTI = "https://www.dmtsrl.it/wp-content/uploads/2025/11/San-Mango-Calendario-UD-NOVEMBRE-25-1.jpg";
+const UTILE = [
+  { nome: "Emergenze", sotto: "112 e altri numeri", foglio: "emergenze", icona: "siren", colore: "rosso" },
+  { nome: "Guardia medica", sotto: "Numeri e quando chiamare", foglio: "guardia", icona: "stethoscope" },
+  { nome: "Farmacia di turno", sotto: "Salerno e dintorni", link: "https://www.torrinomedica.it/farmacie/salerno/", icona: "cross" },
+  { nome: "Rifiuti", sotto: "Calendario della raccolta", link: CALENDARIO_RIFIUTI, icona: "recycle", rifiuti: true },
+  { nome: "Ingombranti", sotto: "Prenota il ritiro", link: "https://www.dmtsrl.it/prenotazione/", icona: "sofa" },
+  { nome: "Numero verde rifiuti", tel: "800 774 704", sotto: "800 774 704 · ore 9-13", icona: "phone" },
+  { nome: "Acqua, guasti", tel: "800 194026", sotto: "Ausino · 24 ore su 24", icona: "droplet", colore: "blu" },
+  { nome: "Bus 21", sotto: "Orari e fermate", link: "https://moovitapp.com/index/it/mezzi_pubblici-line-21-Napoli_e_Campania-882-857809-20395530-0", icona: "bus", colore: "blu" },
+  { nome: "Comune", tel: "089 631031", icona: "landmark", colore: "blu" },
+  { nome: "Parrocchia", tel: "089 631927", icona: "church", colore: "giallo" },
+  { nome: "Pro Loco", tel: "376 028 2921", icona: "flag", colore: "giallo" },
+  { nome: "Scrivici", sotto: "Idee, domande, segnalazioni", email: true, icona: "mail" }
+];
+// Le finestre con i numeri che si aprono dalle tessere Emergenze e Guardia medica.
+// Il primo numero di ogni elenco è quello in evidenza.
+const FINESTRE_NUMERI = {
+  emergenze: {
+    titolo: "Emergenze", colore: "rosso",
+    intro: "Nel Salernitano il 112 risponde per tutte le emergenze: dì dove sei e cosa succede, ti passano il soccorso giusto.",
+    numeri: [
+      { nome: "Numero unico di emergenza", nota: "Ambulanza, carabinieri, polizia, vigili del fuoco", tel: "112" },
+      { nome: "Emergenza sanitaria", nota: "Ambulanza", tel: "118" },
+      { nome: "Vigili del fuoco", tel: "115" },
+      { nome: "Polizia", tel: "113" }
+    ],
+    piede: "La chiamata è gratuita, anche da cellulare senza credito."
+  },
+  guardia: {
+    titolo: "Guardia medica", colore: "verde",
+    intro: "Per un problema di salute che non può aspettare, quando il medico di famiglia non c'è: di notte, nel fine settimana e nei giorni festivi.",
+    numeri: [
+      { nome: "Guardia medica di zona", tel: "089 861960" },
+      { nome: "Guardia medica di Salerno", nota: "Via Vernieri", tel: "089 5647306" }
+    ],
+    emergenza: true
+  }
+};
+// I giorni della raccolta, dal calendario: { giorno: "lunedì", cosa: "Organico" }.
+// Quando li inserisci, la tessera Rifiuti mostra cosa esporre stasera.
+const RACCOLTA = [];
+
+/* ============================================================
+   Da qui in giù non serve modificare nulla
+   ============================================================ */
+const MODALITA_PROVA = !CONFIG.SCRIPT_URL;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const memoria = {
+  leggi(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  scrivi(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+function crea(tag, attr = {}, testo){
+  const e = document.createElement(tag);
+  for (const k in attr){ if (k === "class") e.className = attr[k]; else e.setAttribute(k, attr[k]); }
+  if (testo != null) e.textContent = testo;
+  return e;
+}
+function icona(nome, extra = ""){
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("class", "ico " + extra); s.setAttribute("aria-hidden", "true");
+  const u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  u.setAttribute("href", "#i-" + nome); s.append(u); return s;
+}
+function toast(testo){
+  const t = $("#toast"); t.textContent = testo; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 3200);
+}
+const DISPOSITIVO = (() => {
+  let d = memoria.leggi("prf-dispositivo", null);
+  if (!d){
+    d = (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2))).toLowerCase();
+    memoria.scrivi("prf-dispositivo", d);
+  }
+  return d;
+})();
+const ULTIMA_VISITA = memoria.leggi("prf-ultima-visita", null);
+function salvaVisita(){ memoria.scrivi("prf-ultima-visita", Date.now()); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") salvaVisita(); });
+window.addEventListener("pagehide", salvaVisita);
+
+/* ----- Categorie della bacheca ----- */
+const CATEGORIE = {
+  urgente:     { nome: "Avviso urgente", icona: "triangle-alert", aiuto: "Acqua, strada chiusa, cancello aperto",
+                 segnaposto: "Che cosa succede, e dove? Per esempio: da stamattina manca l'acqua in via Parco Fiorito.",
+                 reazioni: [["grazie", "🙏", "Grazie"]] },
+  animali:     { nome: "Animali", icona: "paw-print", aiuto: "Smarriti, ritrovati, avvistati",
+                 segnaposto: "Descrivi l'animale: specie, colore, dove e quando l'hai visto.",
+                 reazioni: [["fiore", "🌸", "Mi piace"], ["grazie", "🙏", "Grazie"]] },
+  presto:      { nome: "Presto e chiedo", icona: "handshake", aiuto: "Attrezzi, favori, passaggi",
+                 segnaposto: "Cosa cerchi o cosa puoi prestare? Per esempio: qualcuno mi presta una scala sabato?",
+                 reazioni: [["fiore", "🌸", "Mi piace"], ["grazie", "🙏", "Grazie"]] },
+  comune:      { nome: "Segnalazione al Comune", breve: "Al Comune", icona: "landmark", aiuto: "Buche, rifiuti, verde, lampioni",
+                 segnaposto: "Cosa va sistemato e dove? Le segnalazioni raccolte qui si portano al Comune tutte insieme.",
+                 reazioni: [["cisto", "👍", "Confermo"]] },
+  proposta:    { nome: "Proposta", icona: "lightbulb", aiuto: "Un'idea per il parco",
+                 segnaposto: "Che idea hai per il parco? Se raccoglie abbastanza \"Ci sto\", la organizziamo insieme.",
+                 reazioni: [["cisto", "🙋", "Ci sto"], ["fiore", "🌸", "Mi piace"]] },
+  chiacchiere: { nome: "Due chiacchiere", breve: "Chiacchiere", icona: "messages-square", aiuto: "Saluti, grazie, presentazioni",
+                 segnaposto: "Un saluto, un grazie, oppure presentati se sei arrivato da poco.",
+                 reazioni: [["fiore", "🌸", "Mi piace"], ["grazie", "🙏", "Grazie"]] }
+};
+const VECCHIE = { saluto: "chiacchiere", grazie: "chiacchiere", avviso: "urgente", cercooffro: "presto" };
+const cat = t => CATEGORIE[t] ? t : (VECCHIE[t] || "chiacchiere");
+const REAZIONI_RISPOSTA = [["fiore", "🌸", "Mi piace"]];
+
+/* ----- Navigazione ----- */
+const VOCI = [
+  { id: "home", nome: "Home", icona: "flower-2" },
+  { id: "eventi", nome: "Eventi", icona: "calendar" },
+  { id: "bacheca", nome: "Bacheca", icona: "message-circle" },
+  { id: "utile", nome: "Utile", icona: "toolbox" },
+  { id: "gruppo", nome: "Gruppo", icona: "users" }
+];
+const VISTE = ["home", "eventi", "bacheca", "utile", "notizie"];
+(function costruisciMenu(){
+  [["#tabbar", true], ["#nav-alta", false]].forEach(([sel, basso]) => {
+    const nav = $(sel);
+    VOCI.forEach(v => {
+      const a = crea("a", { href: "#" + v.id, "data-voce": v.id });
+      if (v.id === "gruppo"){
+        a.classList.add("voce-gruppo");
+        if (CONFIG.WHATSAPP_URL){ a.href = CONFIG.WHATSAPP_URL; a.target = "_blank"; a.rel = "noopener"; }
+        else { a.href = "#"; a.addEventListener("click", e => { e.preventDefault(); apriFoglio("#foglio-gruppo", a); }); }
+      }
+      if (basso){ const b = crea("span", { class: "bolla" }); b.append(icona(v.icona)); a.append(b, crea("span", {}, v.nome)); }
+      else { a.append(icona(v.icona, "ico-s"), crea("span", {}, v.nome)); }
+      nav.append(a);
+    });
+  });
+})();
+function mostraVista(id, opzioni = {}){
+  if (!VISTE.includes(id)) id = "home";
+  if (id !== "home") document.documentElement.classList.add("subito"); // l'animazione si vede una volta sola
+  VISTE.forEach(v => { $("#v-" + v).hidden = v !== id; });
+  document.body.dataset.vista = id;
+  const voce = id === "notizie" ? "home" : id;
+  $$("[data-voce]").forEach(a => { if (a.dataset.voce === voce) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  $("#fab").hidden = !(id === "home" || id === "bacheca");
+  if (!opzioni.restaScroll) window.scrollTo(0, 0);
+  if (opzioni.focus !== false){ const h = $("#t-" + id); if (h) h.focus({ preventScroll: true }); }
+  if (id === "bacheca") segnaBachecaLetta();
+}
+function vistaDaHash(){
+  const h = location.hash.slice(1);
+  if (VISTE.includes(h)) return { vista: h };
+  const m = /^m-(r?\d+)$/.exec(h);
+  if (m) return { vista: "bacheca", messaggio: m[1] };
+  if (/^n-[a-z0-9-]+$/.test(h)) return { vista: "notizie", notizia: h };
+  return { vista: "home" };
+}
+function seguiHash(primo){
+  const { vista, messaggio, notizia } = vistaDaHash();
+  mostraVista(vista, { focus: !primo });
+  if (notizia) setTimeout(() => evidenziaNotizia(notizia), 60);
+  if (messaggio) setTimeout(() => { const el = $("#m-" + messaggio); if (el){ el.scrollIntoView({ block: "center" }); el.classList.add("evidenza"); setTimeout(() => el.classList.remove("evidenza"), 2000); } }, 60);
+}
+window.addEventListener("hashchange", () => seguiHash(false));
+
+/* ----- Testo grande ----- */
+(function(){
+  const b = $("#btn-testo");
+  const aggiorna = () => b.setAttribute("aria-pressed", document.documentElement.classList.contains("grande"));
+  b.addEventListener("click", () => {
+    const g = document.documentElement.classList.toggle("grande");
+    try { localStorage.setItem("prf-testo", g ? "grande" : "normale"); } catch(e){}
+    aggiorna();
+  });
+  aggiorna();
+  setTimeout(() => { try { localStorage.setItem("prf-visto", "1"); } catch(e){} }, 3500);
+})();
+
+/* ----- Paesaggio animato ----- */
+(function(){
+  const NS = "http://www.w3.org/2000/svg";
+  const case_ = $("#case"), fiori = $("#fiori");
+  const base = 806, larg = 104, n = 12, x0 = 720 - (larg * n) / 2;
+  const tetti = ["#8E3A2F","#9C4433","#86352C"], muri = ["#F1EADB","#EADFCB","#F5EFE3"];
+  function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  for (let i = 0; i < n; i++){
+    const x = x0 + i * larg, h = 96 + (i % 2) * 8, top = base - h;
+    el("rect", {x, y: top, width: larg, height: h, fill: muri[i % 3], stroke: "#CDBFA6", "stroke-width": 1.5}, case_);
+    el("path", {d: `M${x-6} ${top+2} L${x + larg/2} ${top-46} L${x+larg+6} ${top+2}Z`, fill: tetti[i % 3]}, case_);
+    const r = 0.9 + Math.abs(i - n/2) * 0.08;
+    [[x+18, top+20],[x+larg-44, top+20]].forEach(([fx, fy], k) => el("rect", {x: fx, y: fy, width: 26, height: 30, rx: 3, class: "finestra", style: `animation-delay:${(r + k*0.05).toFixed(2)}s`}, case_));
+    el("rect", {x: x + larg/2 - 13, y: base - 42, width: 26, height: 42, rx: 12, fill: "#5A6B4E"}, case_);
+  }
+  const colori = ["#E9A3B6","#F0B93F","#FFFFFF","#E9A3B6","#F6C9D4"], tot = 30;
+  for (let i = 0; i < tot; i++){
+    const x = 20 + i * (1400 / (tot - 1)) + ((i * 37) % 23) - 11;
+    const alt = 30 + (i * 13) % 24, y0 = 880 + (i % 3) * 6, y1 = y0 - alt;
+    const t = 1.3 + Math.abs(i - tot/2) * 0.04;
+    el("line", {x1: x, y1: y0, x2: x, y2: y1, stroke: "#2F5A2A", "stroke-width": 4, "stroke-linecap": "round", class: "stelo", style: `animation-delay:${t.toFixed(2)}s`}, fiori);
+    const g = el("g", {class: "fiore", style: `animation-delay:${(t + 0.4).toFixed(2)}s`}, fiori);
+    const rr = 7 + (i % 3) * 2, col = colori[i % colori.length];
+    for (let p = 0; p < 5; p++){ const a = p / 5 * Math.PI * 2 - Math.PI / 2; el("circle", {cx: (x + Math.cos(a) * rr).toFixed(1), cy: (y1 + Math.sin(a) * rr).toFixed(1), r: rr * 0.85, fill: col}, g); }
+    el("circle", {cx: x, cy: y1, r: rr * 0.6, fill: col === "#F0B93F" ? "#A8282E" : "#F0B93F"}, g);
+  }
+})();
+
+/* ----- Date ----- */
+const TZ = { timeZone: "Europe/Rome" };
+const fData = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long", ...TZ });
+const fGiorno = new Intl.DateTimeFormat("it-IT", { day: "numeric", ...TZ });
+const fMese = new Intl.DateTimeFormat("it-IT", { month: "long", ...TZ });
+const fMeseBreve = new Intl.DateTimeFormat("it-IT", { month: "short", ...TZ });
+const fSettimana = new Intl.DateTimeFormat("it-IT", { weekday: "long", ...TZ });
+const fSettBreve = new Intl.DateTimeFormat("it-IT", { weekday: "short", ...TZ });
+const fOra = new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit", ...TZ });
+function quandoMessaggio(iso){
+  const d = new Date(iso), ora = Date.now(), sec = (ora - d) / 1000;
+  if (sec < 60) return "adesso";
+  if (sec < 3600) return Math.floor(sec / 60) === 1 ? "un minuto fa" : Math.floor(sec / 60) + " minuti fa";
+  const g = x => x.toLocaleDateString("it-IT", TZ);
+  if (g(d) === g(new Date())) return "oggi alle " + fOra.format(d);
+  if (g(d) === g(new Date(ora - 864e5))) return "ieri alle " + fOra.format(d);
+  return d.toLocaleDateString("it-IT", { day: "numeric", month: "long", ...TZ }) + " alle " + fOra.format(d);
+}
+function urlPagina(){ return location.protocol.startsWith("http") && !location.hostname.endsWith("claude.ai") && !location.hostname.endsWith("claudeusercontent.com") ? location.origin + location.pathname : CONFIG.URL_PAGINA; }
+
+/* ----- Eventi ----- */
+function dataCal(iso){ return new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+function linkGoogleCalendar(ev){
+  const p = new URLSearchParams({ action: "TEMPLATE", text: ev.titolo, dates: dataCal(ev.inizio) + "/" + dataCal(ev.fine || ev.inizio), details: ev.testo + "\n\n" + urlPagina(), location: ev.luogo || "" });
+  return "https://calendar.google.com/calendar/render?" + p.toString();
+}
+function scaricaIcs(ev){
+  const esc = s => String(s).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+  const righe = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Parco Ri-Fiorito//IT","BEGIN:VEVENT",
+    "UID:" + dataCal(ev.inizio) + "@parco-rifiorito", "DTSTAMP:" + dataCal(new Date().toISOString()),
+    "DTSTART:" + dataCal(ev.inizio), "DTEND:" + dataCal(ev.fine || ev.inizio),
+    "SUMMARY:" + esc(ev.titolo), "DESCRIPTION:" + esc(ev.testo), "LOCATION:" + esc(ev.luogo || ""),
+    "BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:" + esc(ev.titolo),"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"];
+  const a = crea("a", { href: URL.createObjectURL(new Blob([righe.join("\r\n")], { type: "text/calendar" })), download: "parco-rifiorito.ics" });
+  document.body.append(a); a.click(); a.remove();
+}
+(function(){
+  const ora = Date.now();
+  const future = EVENTI.filter(e => new Date(e.fine || e.inizio) >= ora).sort((a, b) => new Date(a.inizio) - new Date(b.inizio));
+  const passate = EVENTI.filter(e => !e.esterno && new Date(e.fine || e.inizio) < ora).sort((a, b) => new Date(b.inizio) - new Date(a.inizio));
+  const box = $("#elenco-eventi");
+  if (!future.length) box.append(crea("p", { style: "margin-top:12px" }, "Nessun evento in programma, per ora. Il prossimo potrebbe nascere da una tua proposta in bacheca."));
+  future.forEach((ev, i) => {
+    const d = new Date(ev.inizio);
+    const art = crea("article", { class: "biglietto", id: "evento-" + i });
+    const data = crea("div", { class: "data" });
+    data.append(crea("div", { class: "g" }, fGiorno.format(d)), crea("div", { class: "m" }, fMese.format(d)), crea("div", { class: "o" }, fSettimana.format(d) + ", " + fOra.format(d)));
+    const corpo = crea("div");
+    corpo.append(crea("h2", {}, ev.titolo));
+    if (ev.ritrovo){ const r = crea("p", { class: "ritrovo" }); r.append(crea("strong", {}, ev.esterno ? "Dove: " : "Ritrovo: "), document.createTextNode(ev.ritrovo)); corpo.append(r); }
+    if (ev.organizzatore){ const o = crea("p", { class: "nota", style: "margin-top:-.4em" }); o.append(document.createTextNode("Organizza: " + ev.organizzatore)); corpo.append(o); }
+    corpo.append(crea("p", {}, ev.testo));
+    if (ev.dona && ev.dona.length){ const ul = crea("ul", { class: "dona", "aria-label": "Cosa puoi donare" }); ev.dona.forEach(x => ul.append(crea("li", {}, x))); corpo.append(ul); }
+    if (ev.nota) corpo.append(crea("p", { class: "nota" }, ev.nota));
+    const az = crea("div", { class: "azioni-evento" });
+    const testo = `${ev.titolo} – ${fData.format(d)}, ore ${fOra.format(d)}, a Parco Fiorito. Tutte le informazioni: ${urlPagina()}`;
+    const wa = crea("a", { class: "btn btn-wa btn-piccolo", href: "https://wa.me/?text=" + encodeURIComponent(testo), target: "_blank", rel: "noopener" });
+    wa.append(icona("share-2", "ico-s"), document.createTextNode("Condividi"));
+    const cal = crea("a", { class: "btn btn-chiaro btn-piccolo", href: linkGoogleCalendar(ev), target: "_blank", rel: "noopener" });
+    cal.append(icona("calendar-plus", "ico-s"), document.createTextNode("Google Calendar"));
+    const ics = crea("button", { class: "btn btn-chiaro btn-piccolo", type: "button" });
+    ics.append(icona("download", "ico-s"), document.createTextNode("Altro calendario"));
+    ics.addEventListener("click", () => scaricaIcs(ev));
+    az.append(wa, cal, ics); corpo.append(az);
+    art.append(data, corpo); box.append(art);
+  });
+  if (future.length){
+    const ev = future[0], d = new Date(ev.inizio), s = $("#prossimo");
+    s.href = "#eventi";
+    const w = crea("span", { class: "wrap" });
+    const dm = crea("span", { class: "data-mini" }); dm.append(crea("b", {}, fGiorno.format(d)), crea("span", {}, fMeseBreve.format(d).replace(".", "")));
+    const cosa = crea("span", { class: "cosa" }); cosa.append(crea("small", {}, "Prossimo evento · " + fSettimana.format(d) + " ore " + fOra.format(d)), crea("strong", {}, ev.titolo));
+    w.append(dm, cosa, icona("chevron-right")); s.append(w); s.hidden = false;
+  }
+  if (passate.length){
+    const box2 = $("#elenco-passate");
+    passate.forEach(ev => {
+      const c = crea("article", { class: "resoconto" });
+      c.append(crea("div", { class: "quando-ev" }, fData.format(new Date(ev.inizio))), crea("h3", {}, ev.titolo));
+      if (ev.risultato) c.append(crea("div", { class: "numero" }, ev.risultato));
+      c.append(crea("p", { style: "margin:.3em 0 0" }, ev.resoconto || "Il resoconto arriva a breve."));
+      box2.append(c);
+    });
+    $("#blocco-passate").hidden = false;
+  }
+})();
+
+/* ----- Archivio: Foglio Google oppure prova locale ----- */
+const PAROLE_VIETATE = ["stronz","vaffanculo","fanculo","coglion","cazz","merd","puttan","troia","bastard","idiota","deficient","cretin","imbecill","ritardat","porco dio","porcodio","dio cane","diocane","frocio","ricchion","zoccol","bocchin","mannaggia a dio"];
+function paroleVietate(t){
+  const n = " " + String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[0@]/g,"o").replace(/[1!]/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ") + " ";
+  const c = n.replace(/\s/g, "");
+  return PAROLE_VIETATE.some(p => n.includes(p) || (p.includes(" ") && c.includes(p.replace(/\s/g, ""))));
+}
+const FIORI = ["Glicine","Camelia","Girasole","Gelsomino","Ciclamino","Lavanda","Mimosa","Ortensia","Peonia","Tulipano","Margherita","Viola","Iris","Giglio","Papavero","Fiordaliso","Rosa","Dalia","Azalea","Begonia","Calendula","Narciso","Primula","Bucaneve","Oleandro","Biancospino","Ginestra","Zagara","Magnolia","Anemone"];
+
+const prova = {
+  db(){ return memoria.leggi("prf-prova", { messaggi: [], reazioni: [], segnalazioni: [], soprannomi: {}, voti: [] }); },
+  salva(db){ memoria.scrivi("prf-prova", db); },
+  bacheca(){
+    const db = this.db();
+    const vis = db.messaggi.filter(m => m.visibile);
+    const conteggi = m => ({ fiore: 0, cisto: 0, grazie: 0, ...db.reazioni.filter(r => r.id === m.id).reduce((o, r) => (o[r.reazione] = (o[r.reazione] || 0) + 1, o), {}) });
+    const arricchisci = m => ({ ...m, reazioni: conteggi(m), mie: db.reazioni.filter(r => r.id === m.id && r.d === DISPOSITIVO).map(r => r.reazione), segnalato_da_me: db.segnalazioni.some(s => s.id === m.id && s.d === DISPOSITIVO) });
+    const principali = vis.filter(m => !m.risposta_a).map(arricchisci);
+    principali.forEach(m => m.risposte = vis.filter(r => r.risposta_a === m.id).map(arricchisci).sort((a, b) => a.id - b.id));
+    return { ok: true, messaggi: principali, soprannome: db.soprannomi[DISPOSITIVO] || null };
+  },
+  azione(d){
+    const db = this.db();
+    const trova = id => db.messaggi.find(m => m.id === Number(id));
+    switch (d.azione){
+      case "messaggio": {
+        if (paroleVietate(d.testo) || paroleVietate(d.nome || "")) return { ok: false, codice: "parole" };
+        let nome = (d.nome || "").trim();
+        if (!nome){
+          if (!db.soprannomi[DISPOSITIVO]) db.soprannomi[DISPOSITIVO] = "Vicino " + FIORI[Math.floor(Math.random() * FIORI.length)];
+          nome = db.soprannomi[DISPOSITIVO];
+        }
+        const id = db.messaggi.length + 1, chiave = Math.random().toString(36).slice(2);
+        const m = { id, data: new Date().toISOString(), nome, tipo: d.risposta_a ? "" : cat(d.tipo), testo: d.testo, risposta_a: d.risposta_a || null, visibile: true, in_evidenza: false, modificato: false, chiave };
+        db.messaggi.push(m); this.salva(db);
+        return { ok: true, chiave, messaggio: { ...m, reazioni: { fiore: 0, cisto: 0, grazie: 0 }, mie: [], risposte: [] } };
+      }
+      case "modifica": case "elimina": {
+        const m = trova(d.id);
+        if (!m || m.chiave !== d.chiave) return { ok: false };
+        if ((Date.now() - new Date(m.data)) / 1000 > 70) return { ok: false, codice: "scaduto" };
+        if (d.azione === "elimina") m.visibile = false;
+        else { if (paroleVietate(d.testo)) return { ok: false, codice: "parole" }; m.testo = d.testo; m.modificato = true; }
+        this.salva(db); return { ok: true, testo: m.testo };
+      }
+      case "reazione": {
+        const i = db.reazioni.findIndex(r => r.id === Number(d.id) && r.reazione === d.reazione && r.d === DISPOSITIVO);
+        if (i >= 0) db.reazioni.splice(i, 1); else db.reazioni.push({ id: Number(d.id), reazione: d.reazione, d: DISPOSITIVO });
+        this.salva(db); return { ok: true, attiva: i < 0 };
+      }
+      case "segnala": {
+        if (!db.segnalazioni.some(s => s.id === Number(d.id) && s.d === DISPOSITIVO)) db.segnalazioni.push({ id: Number(d.id), d: DISPOSITIVO });
+        this.salva(db); return { ok: true };
+      }
+      case "voto": {
+        if (db.voti.some(v => v.s === d.id_sondaggio && v.d === DISPOSITIVO)) return { ok: false, codice: "votato" };
+        db.voti.push({ s: d.id_sondaggio, o: d.opzione, d: DISPOSITIVO }); this.salva(db);
+        return this.sondaggio(d.id_sondaggio);
+      }
+    }
+    return { ok: false };
+  },
+  sondaggio(id){
+    const voti = this.db().voti.filter(v => v.s === id);
+    const conteggi = {}; let mio = null;
+    voti.forEach(v => { conteggi[v.o] = (conteggi[v.o] || 0) + 1; if (v.d === DISPOSITIVO) mio = v.o; });
+    return { ok: true, conteggi, totale: voti.length, mio };
+  }
+};
+const api = {
+  async leggi(param){
+    if (MODALITA_PROVA) return param.azione === "bacheca" ? prova.bacheca() : prova.sondaggio(param.id);
+    const r = await fetch(CONFIG.SCRIPT_URL + "?" + new URLSearchParams({ ...param, dispositivo: DISPOSITIVO }));
+    return r.json();
+  },
+  async scrivi(dati){
+    const corpo = { ...dati, dispositivo: DISPOSITIVO };
+    if (MODALITA_PROVA) return prova.azione(corpo);
+    const r = await fetch(CONFIG.SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(corpo) });
+    return r.json();
+  }
+};
+function spiegaErrore(j, base){
+  const c = j && j.codice;
+  if (c === "parole") return "Il messaggio contiene parole non ammesse. Riscrivilo con parole gentili.";
+  if (c === "limite") return "Hai scritto molti messaggi in poco tempo. Riprova tra qualche minuto.";
+  if (c === "scaduto") return "Il minuto per modificare è passato. Per correggerlo, scrivici.";
+  if (c === "votato") return "Hai già votato da questo dispositivo.";
+  return base;
+}
+
+/* ----- Finestre ----- */
+let ultimoFocus = null;
+function apriFoglio(sel, origine){
+  ultimoFocus = origine || document.activeElement;
+  $("#velo").hidden = false; $(sel).hidden = false;
+  const primo = $(sel).querySelector("input:checked, textarea, button:not([data-chiudi]), [data-chiudi]");
+  setTimeout(() => primo && primo.focus(), 30);
+}
+function chiudiFogli(){
+  $$(".foglio").forEach(f => f.hidden = true); $("#velo").hidden = true;
+  if (ultimoFocus && document.contains(ultimoFocus)) ultimoFocus.focus({ preventScroll: true });
+  if (chiedi.risolvi){ chiedi.risolvi(false); chiedi.risolvi = null; }
+}
+$("#velo").addEventListener("click", chiudiFogli);
+$$("[data-chiudi]").forEach(b => b.addEventListener("click", chiudiFogli));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("#velo").hidden) chiudiFogli();
+  if (e.key === "Tab" && !$("#velo").hidden){
+    const f = $$(".foglio").find(x => !x.hidden); if (!f) return;
+    const el = $$("button, input, textarea, a[href]", f).filter(x => !x.disabled && x.offsetParent !== null && !x.closest(".trappola"));
+    if (!el.length) return;
+    if (e.shiftKey && document.activeElement === el[0]){ e.preventDefault(); el[el.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === el[el.length - 1]){ e.preventDefault(); el[0].focus(); }
+  }
+});
+function chiedi(testo, conferma){
+  $("#fc-testo").textContent = testo; $("#fc-si").textContent = conferma;
+  apriFoglio("#foglio-chiedi");
+  return new Promise(r => { chiedi.risolvi = r; });
+}
+$("#fc-si").addEventListener("click", () => { const r = chiedi.risolvi; chiedi.risolvi = null; chiudiFogli(); r && r(true); });
+$("#fc-no").addEventListener("click", chiudiFogli);
+
+/* ----- Bacheca ----- */
+const stato = { messaggi: [], filtro: "tutti", quanti: 20, soprannome: memoria.leggi("prf-soprannome", null), caricata: false };
+const miei = () => memoria.leggi("prf-miei", {});
+const elenco = $("#messaggi");
+const urgenteRecente = m => cat(m.tipo) === "urgente" && (Date.now() - new Date(m.data)) < CONFIG.ORE_URGENTE * 3600e3;
+function ordina(lista){
+  return lista.slice().sort((a, b) => (b.in_evidenza - a.in_evidenza) || (urgenteRecente(b) - urgenteRecente(a)) || (new Date(b.data) - new Date(a.data)) || ((Number(b.id) || 0) - (Number(a.id) || 0)));
+}
+const redazione = () => MESSAGGI_REDAZIONE.map((m, i) => ({ id: "r" + (i + 1), nome: "Parco Ri-Fiorito", reazioni: {}, mie: [], risposte: [], ...m,
+  in_evidenza: !!m.in_evidenza && (!m.fino || Date.now() < new Date(m.fino)), redazione: true }));
+function eNuovo(m){ return ULTIMA_VISITA && new Date(m.data).getTime() > ULTIMA_VISITA && !miei()[m.id]; }
+function badge(tipo, piccolo){
+  const c = CATEGORIE[tipo];
+  const b = crea("span", { class: "badge" }); b.append(icona(c.icona)); if (piccolo) b.style.cssText = "width:36px;height:36px";
+  return b;
+}
+
+function bloccoMessaggio(m, risposta = false){
+  const tipo = cat(m.tipo), c = CATEGORIE[tipo];
+  const li = crea("li", { class: "msg cat-" + tipo + (!risposta && urgenteRecente(m) ? " urgente-in-cima" : "") + (m.in_evidenza ? " evidenza" : ""), id: "m-" + m.id });
+  if (!risposta) li.append(badge(tipo));
+  const col = crea("div");
+  const testa = crea("div", { class: "testa" });
+  testa.append(crea("span", { class: "chi" }, m.nome));
+  if (m.redazione) testa.append(crea("span", { class: "etic fissato", style: "background:var(--prato);color:var(--bosco)" }, "Redazione"));
+  if (!risposta && !(m.redazione && tipo === "chiacchiere")) testa.append(crea("span", { class: "cat-et" }, c.breve || c.nome));
+  if (m.in_evidenza) testa.append(crea("span", { class: "etic fissato" }, "In evidenza"));
+  if (eNuovo(m)) testa.append(crea("span", { class: "etic nuovo" }, "Nuovo"));
+  testa.append(crea("time", { class: "quando", datetime: m.data }, quandoMessaggio(m.data)));
+  col.append(testa);
+  const corpo = crea("p", { class: "corpo" }, m.testo);
+  col.append(corpo);
+  if (m.modificato) col.append(crea("span", { class: "mod" }, "modificato"));
+  if (m.redazione){
+    if (m.link){
+      const esterno = !m.link.startsWith("#");
+      const a = crea("a", { class: "link-freccia", href: m.link, style: "margin-top:.4em" }, m.linkTesto || "Apri");
+      if (esterno){ a.target = "_blank"; a.rel = "noopener"; }
+      a.append(icona("chevron-right")); col.append(a);
+    }
+    li.append(col);
+    return li;
+  }
+
+  if (!risposta && tipo === "proposta"){
+    const n = m.reazioni.cisto || 0, s = CONFIG.SOGLIA_IDEA;
+    const pr = crea("div", { class: "progresso" + (n >= s ? " pronta" : "") });
+    pr.append(document.createTextNode(n >= s ? "Idea in preparazione!" : `${n} su ${s} "Ci sto" per diventare un evento`));
+    const tubo = crea("div", { class: "tubo" }); const bar = crea("i"); bar.style.width = Math.min(100, n / s * 100) + "%"; tubo.append(bar);
+    pr.append(tubo); col.append(pr);
+  }
+
+  const gesti = crea("div", { class: "gesti" });
+  (risposta ? REAZIONI_RISPOSTA : c.reazioni).forEach(([r, emoji, etichetta]) => {
+    const attiva = m.mie.includes(r);
+    const b = crea("button", { class: "reaz", type: "button", "aria-pressed": attiva, "aria-label": `${etichetta}, ${m.reazioni[r] || 0}` });
+    b.append(crea("span", { "aria-hidden": "true" }, emoji), crea("span", {}, etichetta), crea("span", { class: "n" }, m.reazioni[r] ? String(m.reazioni[r]) : ""));
+    b.addEventListener("click", () => reagisci(m, r, etichetta, b));
+    gesti.append(b);
+  });
+  if (!risposta){
+    const rb = crea("button", { class: "link-btn", type: "button" }, "Rispondi");
+    rb.addEventListener("click", () => apriRisposta(m, col, rb));
+    gesti.append(rb);
+  }
+  const mio = miei()[m.id];
+  if (mio && Date.now() - mio.creato < 60000){
+    const mod = crea("button", { class: "link-btn", type: "button", "data-a-tempo": "" }, "Modifica");
+    const eli = crea("button", { class: "link-btn", type: "button", "data-a-tempo": "" }, "Elimina");
+    mod.addEventListener("click", () => apriModifica(m, col, corpo));
+    eli.addEventListener("click", () => elimina(m));
+    gesti.append(mod, eli, crea("span", { class: "mio-tempo" }));
+    li.dataset.creato = String(mio.creato);
+  } else if (!mio){
+    if (!m.segnalato_da_me){
+      const s = crea("button", { class: "link-btn lieve", type: "button", "aria-label": "Segnala questo messaggio" });
+      s.append(icona("flag", "ico-s"));
+      s.addEventListener("click", () => segnala(m, s));
+      gesti.append(s);
+    } else gesti.append(crea("span", { class: "aiuto", style: "margin-left:auto" }, "Segnalato"));
+  }
+  col.append(gesti);
+  if (!risposta && m.risposte && m.risposte.length){
+    const ul = crea("ul", { class: "risposte" });
+    m.risposte.forEach(r => ul.append(bloccoMessaggio(r, true)));
+    col.append(ul);
+  }
+  li.append(col);
+  return li;
+}
+
+function filtra(m){ return stato.filtro === "tutti" || cat(m.tipo) === stato.filtro; }
+
+function disegnaBacheca(){
+  const pos = window.scrollY;
+  elenco.innerHTML = "";
+  const lista = ordina(stato.messaggi.filter(filtra));
+  if (!lista.length){
+    elenco.append(crea("li", { class: "vuoto-mini" }, stato.messaggi.length ? "Nessun messaggio in questa categoria, per ora." : "La bacheca è ancora vuota. Scrivi tu il primo messaggio: anche solo un saluto."));
+  }
+  lista.slice(0, stato.quanti).forEach(m => elenco.append(bloccoMessaggio(m)));
+  $("#btn-altri").hidden = lista.length <= stato.quanti;
+  const nuovi = stato.messaggi.filter(eNuovo).length;
+  const cn = $("#conta-nuovi");
+  cn.hidden = !nuovi;
+  cn.textContent = nuovi === 1 ? "1 messaggio nuovo dalla tua ultima visita" : `${nuovi} messaggi nuovi dalla tua ultima visita`;
+  $$("[data-voce='bacheca']").forEach(a => {
+    const p = a.querySelector(".pallino-nuovo");
+    if (nuovi && !memoria.leggi("prf-bacheca-letta", false)){ if (!p) a.append(crea("span", { class: "pallino-nuovo", "aria-label": "messaggi nuovi" })); }
+    else if (p) p.remove();
+  });
+  disegnaHome();
+  disegnaIdee();
+  aggiornaTempi();
+  if (document.body.dataset.vista === "bacheca") window.scrollTo(0, pos);
+}
+function segnaBachecaLetta(){ memoria.scrivi("prf-bacheca-letta", true); $$(".pallino-nuovo").forEach(p => p.remove()); }
+
+function disegnaHome(){
+  const urg = ordina(stato.messaggi.filter(urgenteRecente)).slice(0, 3);
+  const box = $("#home-urgenti"); box.innerHTML = "";
+  urg.forEach(m => {
+    const a = crea("a", { class: "urgente-card cat-urgente", href: "#m-" + m.id });
+    a.append(badge("urgente", true));
+    const d = crea("div"); const t = crea("div", { class: "testa" });
+    t.append(crea("strong", {}, "Avviso urgente"), crea("time", { class: "quando", datetime: m.data }, quandoMessaggio(m.data)));
+    d.append(t, crea("p", {}, m.testo)); a.append(d); box.append(a);
+  });
+  box.hidden = !urg.length;
+  const ul = $("#home-messaggi"); ul.innerHTML = "";
+  const altri = ordina(stato.messaggi.filter(m => !urgenteRecente(m))).slice(0, 3);
+  if (!altri.length && !urg.length){
+    ul.append(crea("li", { class: "vuoto-mini" }, stato.caricata ? "Ancora nessun messaggio. Rompi il ghiaccio: scrivi un saluto ai vicini." : "Caricamento dei messaggi…"));
+  }
+  altri.forEach(m => {
+    const tipo = cat(m.tipo), c = CATEGORIE[tipo];
+    const li = crea("li"); const a = crea("a", { class: "anteprima cat-" + tipo, href: "#m-" + m.id });
+    a.append(badge(tipo, true));
+    const d = crea("div"); const t = crea("div", { class: "testa" });
+    t.append(crea("span", { class: "chi" }, m.nome), crea("span", { class: "cat-et" }, m.redazione && tipo === "chiacchiere" ? "Redazione" : (c.breve || c.nome)), crea("time", { class: "quando", datetime: m.data }, quandoMessaggio(m.data)));
+    if (eNuovo(m)) t.append(crea("span", { class: "etic nuovo" }, "Nuovo"));
+    d.append(t, crea("p", {}, m.testo)); a.append(d); li.append(a); ul.append(li);
+  });
+}
+
+async function caricaBacheca(){
+  try {
+    const j = await api.leggi({ azione: "bacheca" });
+    if (!j.ok) throw 0;
+    stato.messaggi = [...(j.messaggi || []), ...redazione()]; stato.caricata = true;
+    if (j.soprannome){ stato.soprannome = j.soprannome; memoria.scrivi("prf-soprannome", j.soprannome); }
+    mostraSoprannome();
+    disegnaBacheca();
+  } catch(e){
+    stato.caricata = true;
+    if (!stato.messaggi.length){ stato.messaggi = redazione(); disegnaBacheca(); }
+    if (!stato.messaggi.length){ elenco.innerHTML = ""; elenco.append(crea("li", { class: "vuoto-mini" }, "Non riesco a caricare i messaggi. Controlla la connessione e riapri la pagina.")); disegnaHome(); }
+  }
+}
+
+/* Idee in preparazione */
+function disegnaIdee(){
+  const pronte = stato.messaggi.filter(m => cat(m.tipo) === "proposta" && (m.reazioni.cisto || 0) >= CONFIG.SOGLIA_IDEA).sort((a, b) => b.reazioni.cisto - a.reazioni.cisto);
+  const ul = $("#idee"); ul.innerHTML = "";
+  $("#idee-spiega").textContent = pronte.length ? "Le proposte che hanno convinto i vicini." : `Una proposta in bacheca che raccoglie ${CONFIG.SOGLIA_IDEA} "Ci sto" arriva qui.`;
+  pronte.forEach(m => { const li = crea("li", {}, m.testo.length > 120 ? m.testo.slice(0, 120) + "…" : m.testo); li.append(crea("span", { class: "quanti" }, `${m.reazioni.cisto} vicini ci stanno`)); ul.append(li); });
+}
+
+/* Scrivere */
+const form = $("#form-bacheca"), bTesto = $("#b-testo");
+(function costruisciScelte(){
+  const fs = $("#scelte");
+  Object.entries(CATEGORIE).forEach(([k, c]) => {
+    const l = crea("label", { class: "scelta cat-" + k });
+    const i = crea("input", { type: "radio", name: "tipo", value: k }); if (k === "chiacchiere") i.checked = true;
+    const s = crea("span"); const t = crea("span"); t.append(crea("b", {}, c.nome), crea("small", {}, c.aiuto));
+    s.append(icona(c.icona), t); l.append(i, s); fs.append(l);
+  });
+  $$('input[name="tipo"]').forEach(r => r.addEventListener("change", aggiornaSegnaposto));
+})();
+function aggiornaSegnaposto(){ bTesto.placeholder = CATEGORIE[form.tipo.value].segnaposto; }
+function mostraSoprannome(){ if (stato.soprannome) $("#b-anonimo").textContent = `Se lo lasci vuoto comparirai come ${stato.soprannome}.`; }
+const ricordato = memoria.leggi("prf-nome", "");
+if (ricordato) $("#b-nome").value = ricordato;
+bTesto.addEventListener("input", () => { $("#b-conta").textContent = bTesto.value.length + " / 500"; });
+aggiornaSegnaposto(); mostraSoprannome();
+$$("[data-scrivi]").forEach(b => b.addEventListener("click", () => {
+  const t = b.getAttribute("data-scrivi");
+  if (t && CATEGORIE[t]){ form.querySelector(`input[value="${t}"]`).checked = true; aggiornaSegnaposto(); }
+  $("#b-esito").textContent = "";
+  apriFoglio("#foglio-scrivi", b);
+}));
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const esito = $("#b-esito"), btn = form.querySelector('button[type="submit"]');
+  const nome = $("#b-nome").value.trim(), testo = bTesto.value.trim(), tipo = form.tipo.value;
+  esito.className = "esito";
+  if (testo.length < 2){ esito.textContent = "Scrivi il messaggio prima di pubblicarlo."; esito.classList.add("errore"); bTesto.focus(); return; }
+  if (paroleVietate(testo) || paroleVietate(nome)){ esito.textContent = spiegaErrore({ codice: "parole" }); esito.classList.add("errore"); return; }
+  btn.disabled = true; esito.textContent = "Pubblicazione in corso…";
+  try {
+    const j = await api.scrivi({ azione: "messaggio", nome, testo, tipo, sito: $("#b-sito").value });
+    if (!j.ok) throw j;
+    const m = j.messaggio;
+    const mm = miei(); mm[m.id] = { chiave: j.chiave, creato: Date.now() }; memoria.scrivi("prf-miei", mm);
+    memoria.scrivi("prf-nome", nome);
+    if (!nome){ stato.soprannome = m.nome; memoria.scrivi("prf-soprannome", m.nome); mostraSoprannome(); }
+    stato.messaggi.unshift(m); stato.filtro = "tutti"; aggiornaFiltri();
+    bTesto.value = ""; $("#b-conta").textContent = "0 / 500"; esito.textContent = "";
+    chiudiFogli();
+    if (location.hash !== "#bacheca") location.hash = "bacheca"; else mostraVista("bacheca", { focus: false });
+    disegnaBacheca();
+    setTimeout(() => { const el = $("#m-" + m.id); if (el) el.scrollIntoView({ block: "center" }); }, 50);
+    toast("Pubblicato. Hai un minuto per modificarlo.");
+  } catch(err){
+    esito.textContent = spiegaErrore(err, "Il messaggio non è stato pubblicato. Controlla la connessione e riprova."); esito.classList.add("errore");
+  } finally { btn.disabled = false; }
+});
+
+function apriRisposta(m, col, bottone){
+  if (col.querySelector(":scope > .form-risposta")){ col.querySelector(".form-risposta textarea").focus(); return; }
+  const f = crea("form", { class: "form-risposta" });
+  const id = "r-" + m.id;
+  f.append(crea("label", { for: id, class: "visto-solo-sr" }, "La tua risposta a " + m.nome));
+  const ta = crea("textarea", { id, maxlength: "300", placeholder: "Rispondi a " + m.nome + "…" }); f.append(ta);
+  const riga = crea("div", { class: "riga" });
+  const invia = crea("button", { class: "btn btn-pieno btn-piccolo", type: "submit" }, "Rispondi");
+  const annulla = crea("button", { class: "link-btn", type: "button" }, "Annulla");
+  annulla.addEventListener("click", () => { f.remove(); bottone.focus(); });
+  riga.append(invia, annulla); f.append(riga);
+  const esito = crea("p", { class: "esito errore", role: "status" }); f.append(esito);
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const testo = ta.value.trim(), nome = $("#b-nome").value.trim();
+    if (testo.length < 2){ esito.textContent = "Scrivi la risposta prima di inviarla."; return; }
+    if (paroleVietate(testo)){ esito.textContent = spiegaErrore({ codice: "parole" }); return; }
+    invia.disabled = true; esito.textContent = "";
+    try {
+      const j = await api.scrivi({ azione: "messaggio", nome, testo, risposta_a: m.id, sito: "" });
+      if (!j.ok) throw j;
+      const mm = miei(); mm[j.messaggio.id] = { chiave: j.chiave, creato: Date.now() }; memoria.scrivi("prf-miei", mm);
+      if (!nome){ stato.soprannome = j.messaggio.nome; memoria.scrivi("prf-soprannome", j.messaggio.nome); mostraSoprannome(); }
+      (m.risposte = m.risposte || []).push(j.messaggio);
+      disegnaBacheca();
+      toast("Risposta pubblicata.");
+    } catch(err){ esito.textContent = spiegaErrore(err, "La risposta non è stata pubblicata. Riprova."); invia.disabled = false; }
+  });
+  bottone.closest(".gesti").after(f); ta.focus();
+}
+
+async function reagisci(m, r, etichetta, b){
+  b.disabled = true;
+  try {
+    const j = await api.scrivi({ azione: "reazione", id: m.id, reazione: r });
+    if (!j.ok) throw j;
+    m.reazioni[r] = Math.max(0, (m.reazioni[r] || 0) + (j.attiva ? 1 : -1));
+    m.mie = j.attiva ? [...m.mie, r] : m.mie.filter(x => x !== r);
+    if (r === "cisto" && cat(m.tipo) === "proposta"){ disegnaBacheca(); const nb = $(`#m-${m.id} .reaz`); if (nb) nb.focus(); return; }
+    b.setAttribute("aria-pressed", j.attiva);
+    b.querySelector(".n").textContent = m.reazioni[r] ? String(m.reazioni[r]) : "";
+    b.setAttribute("aria-label", `${etichetta}, ${m.reazioni[r] || 0}`);
+  } catch(e){ toast("Non è andata a buon fine. Riprova."); } finally { b.disabled = false; }
+}
+
+async function segnala(m, b){
+  if (!await chiedi("Vuoi segnalare questo messaggio? Se più vicini lo segnalano, viene nascosto finché non lo controlliamo.", "Segnala")) return;
+  try {
+    const j = await api.scrivi({ azione: "segnala", id: m.id });
+    if (!j.ok) throw j;
+    m.segnalato_da_me = true;
+    b.replaceWith(crea("span", { class: "aiuto", style: "margin-left:auto" }, "Segnalato"));
+    toast("Grazie, segnalazione inviata.");
+  } catch(e){ toast("La segnalazione non è stata inviata. Riprova."); }
+}
+
+function apriModifica(m, col, corpo){
+  if (col.querySelector(":scope > .modifica-box")) return;
+  const box = crea("div", { class: "modifica-box" });
+  const ta = crea("textarea", { maxlength: m.risposta_a ? "300" : "500", "aria-label": "Modifica il messaggio" }); ta.value = m.testo;
+  const riga = crea("div", { class: "riga" });
+  const salva = crea("button", { class: "btn btn-pieno btn-piccolo", type: "button" }, "Salva");
+  const annulla = crea("button", { class: "link-btn", type: "button" }, "Annulla");
+  const esito = crea("p", { class: "esito errore", role: "status" });
+  riga.append(salva, annulla); box.append(ta, riga, esito);
+  corpo.hidden = true; corpo.after(box); ta.focus();
+  annulla.addEventListener("click", () => { box.remove(); corpo.hidden = false; });
+  salva.addEventListener("click", async () => {
+    const testo = ta.value.trim();
+    if (testo.length < 2){ esito.textContent = "Il messaggio non può essere vuoto."; return; }
+    if (paroleVietate(testo)){ esito.textContent = spiegaErrore({ codice: "parole" }); return; }
+    salva.disabled = true;
+    try {
+      const j = await api.scrivi({ azione: "modifica", id: m.id, chiave: miei()[m.id].chiave, testo });
+      if (!j.ok) throw j;
+      m.testo = j.testo || testo; m.modificato = true;
+      disegnaBacheca(); toast("Modifica salvata.");
+    } catch(err){ esito.textContent = spiegaErrore(err, "La modifica non è stata salvata. Riprova."); salva.disabled = false; }
+  });
+}
+
+async function elimina(m){
+  if (!await chiedi("Vuoi eliminare questo messaggio?", "Elimina")) return;
+  try {
+    const j = await api.scrivi({ azione: "elimina", id: m.id, chiave: miei()[m.id].chiave });
+    if (!j.ok) throw j;
+    stato.messaggi = stato.messaggi.filter(x => x.id !== m.id);
+    stato.messaggi.forEach(x => { if (x.risposte) x.risposte = x.risposte.filter(r => r.id !== m.id); });
+    const mm = miei(); delete mm[m.id]; memoria.scrivi("prf-miei", mm);
+    disegnaBacheca(); toast("Messaggio eliminato.");
+  } catch(err){ toast(spiegaErrore(err, "Il messaggio non è stato eliminato. Riprova.")); }
+}
+
+/* Il minuto per modificare */
+function aggiornaTempi(){
+  $$(".msg[data-creato]").forEach(li => {
+    const resto = Math.ceil(60 - (Date.now() - Number(li.dataset.creato)) / 1000);
+    const gesti = li.querySelector(".gesti"); if (!gesti) return;
+    const t = gesti.querySelector(".mio-tempo");
+    if (resto <= 0){
+      $$("[data-a-tempo]", gesti).forEach(b => b.remove()); if (t) t.remove();
+      const box = li.querySelector(".modifica-box"); if (box){ box.remove(); const c = li.querySelector(".corpo"); if (c) c.hidden = false; }
+      delete li.dataset.creato;
+    } else if (t) t.textContent = resto + " s";
+  });
+  $$("time.quando").forEach(t => { t.textContent = quandoMessaggio(t.getAttribute("datetime")); });
+}
+setInterval(aggiornaTempi, 1000);
+
+/* Filtri */
+(function(){
+  const box = $("#filtri");
+  const voci = [["tutti", "Tutti", null], ...Object.entries(CATEGORIE).map(([k, c]) => [k, c.breve || c.nome, c.icona])];
+  voci.forEach(([k, nome, ic]) => {
+    const b = crea("button", { type: "button", "data-filtro": k, "aria-pressed": k === "tutti", class: k === "tutti" ? "" : "cat-" + k });
+    if (ic) b.append(icona(ic)); b.append(document.createTextNode(nome));
+    b.addEventListener("click", () => { stato.filtro = k; stato.quanti = 20; aggiornaFiltri(); disegnaBacheca(); });
+    box.append(b);
+  });
+})();
+function aggiornaFiltri(){ $$("#filtri button").forEach(b => b.setAttribute("aria-pressed", b.dataset.filtro === stato.filtro)); }
+$("#btn-altri").addEventListener("click", () => { stato.quanti += 20; disegnaBacheca(); });
+
+if (MODALITA_PROVA) $("#avviso-prova").hidden = false;
+disegnaHome();
+caricaBacheca();
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !MODALITA_PROVA) caricaBacheca(); });
+setInterval(() => { if (!MODALITA_PROVA && document.visibilityState === "visible" && $("#velo").hidden && !$(".form-risposta, .modifica-box")) caricaBacheca(); }, 90000);
+
+/* ----- Sondaggio ----- */
+(async function(){
+  if (!SONDAGGIO) return;
+  const box = $("#sondaggio-opz"), nota = $("#sondaggio-nota");
+  $("#sondaggio-domanda").textContent = SONDAGGIO.domanda;
+  $("#blocco-sondaggio").hidden = false;
+  function disegna(ris){
+    box.innerHTML = "";
+    const votato = ris && ris.mio;
+    nota.textContent = votato ? `Grazie! Hanno votato ${ris.totale} ${ris.totale === 1 ? "vicino" : "vicini"}.` : "Un tocco per votare.";
+    SONDAGGIO.opzioni.forEach(o => {
+      const n = (ris && ris.conteggi[o]) || 0, perc = ris && ris.totale ? Math.round(n / ris.totale * 100) : 0;
+      const b = crea("button", { class: "opz" + (votato === o ? " mia" : ""), type: "button" });
+      const barra = crea("span", { class: "barretta" });
+      const et = crea("span", { class: "et" }); et.append(crea("span", {}, o)); if (votato) et.append(crea("strong", {}, perc + "%"));
+      b.append(barra, et);
+      if (votato){ b.disabled = true; requestAnimationFrame(() => barra.style.width = perc + "%"); }
+      else b.addEventListener("click", async () => {
+        $$(".opz", box).forEach(x => x.disabled = true);
+        try { const j = await api.scrivi({ azione: "voto", id_sondaggio: SONDAGGIO.id, opzione: o }); if (!j.ok) throw j; disegna(j); }
+        catch(err){ nota.textContent = spiegaErrore(err, "Il voto non è stato registrato. Riprova."); $$(".opz", box).forEach(x => x.disabled = false); }
+      });
+      box.append(b);
+    });
+  }
+  try { const j = await api.leggi({ azione: "sondaggio", id: SONDAGGIO.id }); disegna(j.ok ? j : null); } catch(e){ disegna(null); }
+})();
+
+/* ----- Notizie (file notizie.json, aggiornato dall'attività programmata) ----- */
+const TIPI_NOTIZIA = {
+  intervento: { nome: "Interventi", singolare: "Intervento", icona: "construction" },
+  evento: { nome: "Eventi in paese", singolare: "Evento", icona: "calendar" },
+  notizia: { nome: "Notizie", singolare: "Notizia", icona: "newspaper" }
+};
+const notizieStato = { elenco: [], filtro: "tutte" };
+const fGiornoMese = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long", ...TZ });
+const fDataBreve = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long", ...TZ });
+function bloccoNotizia(n, mini){
+  const t = TIPI_NOTIZIA[n.tipo] || TIPI_NOTIZIA.notizia;
+  const el = crea(mini ? "a" : "article", { class: "notizia tipo-" + (TIPI_NOTIZIA[n.tipo] ? n.tipo : "notizia") });
+  if (mini) el.href = "#n-" + n.id; else el.id = "n-" + n.id;
+  const testa = crea("div", { class: "testa" });
+  const tipo = crea("span", { class: "tipo-n" }); tipo.append(icona(t.icona), document.createTextNode(t.singolare));
+  testa.append(tipo, crea("span", { class: "quando" }, fDataBreve.format(new Date(n.data + "T12:00:00")) + " · " + n.fonte));
+  el.append(testa, crea("h3", {}, n.titolo));
+  if (n.quando && !mini) el.append(crea("span", { class: "quando-n" }, fGiornoMese.format(new Date(n.quando + "T12:00:00"))));
+  el.append(crea("p", {}, n.sintesi));
+  if (!mini){
+    const piede = crea("div", { class: "piede-n" });
+    piede.append(crea("a", { href: n.link, target: "_blank", rel: "noopener" }, "Leggi la fonte"));
+    const c = crea("button", { class: "link-btn", type: "button" }, "Correggi o commenta");
+    c.addEventListener("click", () => {
+      form.querySelector('input[value="chiacchiere"]').checked = true; aggiornaSegnaposto();
+      bTesto.value = `Sulla notizia "${n.titolo}": `; $("#b-conta").textContent = bTesto.value.length + " / 500";
+      $("#b-esito").textContent = "";
+      apriFoglio("#foglio-scrivi", c);
+      setTimeout(() => { bTesto.focus(); bTesto.setSelectionRange(bTesto.value.length, bTesto.value.length); }, 60);
+    });
+    piede.append(c); el.append(piede);
+  }
+  return el;
+}
+function evidenziaNotizia(id){
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ block: "center" });
+  el.style.boxShadow = "0 0 0 3px var(--luce)";
+  setTimeout(() => { el.style.boxShadow = ""; }, 2200);
+}
+function notizieVisibili(){
+  const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+  return notizieStato.elenco.filter(n => !n.quando || new Date(n.quando + "T23:59:00") >= new Date(oggi - 7 * 864e5));
+}
+function disegnaNotizie(){
+  const ul = $("#elenco-notizie"); ul.innerHTML = "";
+  const lista = notizieVisibili().filter(n => notizieStato.filtro === "tutte" || n.tipo === notizieStato.filtro).sort((a, b) => b.data.localeCompare(a.data));
+  if (!lista.length) ul.append(crea("li", { class: "vuoto-mini" }, "Nessuna notizia di questo tipo, per ora."));
+  lista.forEach(n => { const li = crea("li"); li.append(bloccoNotizia(n)); ul.append(li); });
+}
+(async function(){
+  try {
+    const r = await fetch("notizie.json", { cache: "no-cache" });
+    const j = await r.json();
+    notizieStato.elenco = (j.notizie || []).filter(n => n && n.titolo && n.link && n.data);
+    if (!notizieStato.elenco.length) return;
+    // filtri
+    const fb = $("#filtri-notizie");
+    [["tutte", "Tutte", null], ...Object.entries(TIPI_NOTIZIA).map(([k, t]) => [k, t.nome, t.icona])].forEach(([k, nome, ic]) => {
+      if (k !== "tutte" && !notizieStato.elenco.some(n => n.tipo === k)) return;
+      const b = crea("button", { type: "button", "aria-pressed": k === "tutte", class: k === "tutte" ? "" : "tipo-" + k });
+      if (ic) b.append(icona(ic)); b.append(document.createTextNode(nome));
+      b.addEventListener("click", () => { notizieStato.filtro = k; $$("#filtri-notizie button").forEach(x => x.setAttribute("aria-pressed", x === b)); disegnaNotizie(); });
+      fb.append(b);
+    });
+    disegnaNotizie();
+    if (/^#n-/.test(location.hash)) evidenziaNotizia(location.hash.slice(1));
+    if (j.aggiornato) $("#notizie-aggiornate").textContent = "Ultimo aggiornamento: " + fDataBreve.format(new Date(j.aggiornato)) + ".";
+    // in Home: prima interventi ed eventi in arrivo, poi le notizie più recenti
+    const oggi = new Date().toISOString().slice(0, 10);
+    const inArrivo = notizieVisibili().filter(n => n.quando && n.quando >= oggi).sort((a, b) => a.quando.localeCompare(b.quando));
+    const recenti = notizieVisibili().filter(n => !inArrivo.includes(n)).sort((a, b) => b.data.localeCompare(a.data));
+    const hu = $("#home-notizie");
+    [...inArrivo, ...recenti].slice(0, 3).forEach(n => { const li = crea("li"); li.append(bloccoNotizia(n, true)); hu.append(li); });
+    $("#home-notizie-blocco").hidden = false;
+  } catch(e){ /* nessuna notizia disponibile: la sezione resta nascosta */ }
+})();
+
+/* ----- Utile ----- */
+function scriviMail(){ location.href = "mailto:" + CONFIG.EMAIL_NOME + "@" + CONFIG.EMAIL_DOMINIO + "?subject=" + encodeURIComponent("Parco Ri-Fiorito"); }
+function rifiutiStasera(){
+  if (!RACCOLTA.length) return null;
+  const domani = fSettimana.format(new Date(Date.now() + 864e5)).toLowerCase();
+  const r = RACCOLTA.find(x => x.giorno.toLowerCase() === domani);
+  return r ? "Stasera fuori: " + r.cosa : "Stasera niente da esporre";
+}
+function tessera(t){
+  const sotto = t.rifiuti && rifiutiStasera() ? rifiutiStasera() : (t.sotto || t.tel || "");
+  let el;
+  if (t.tel){ el = crea("a", { href: "tel:" + t.tel.replace(/\s/g, ""), "aria-label": `${t.nome}, chiama ${t.tel}` }); }
+  else if (t.email){ el = crea("button", { type: "button" }); el.addEventListener("click", scriviMail); }
+  else if (t.foglio){ el = crea("button", { type: "button", "aria-haspopup": "dialog" }); el.addEventListener("click", () => apriNumeri(t.foglio, el)); }
+  else { el = crea("a", { href: t.link, target: "_blank", rel: "noopener" }); }
+  el.classList.add("tessera"); if (t.colore) el.classList.add(t.colore);
+  const c = crea("span", { class: "cerchio" }); c.append(icona(t.icona));
+  el.append(c, crea("b", {}, t.nome), crea("small", {}, sotto));
+  return el;
+}
+function rigaNumero(n, principale, colore){
+  const li = crea("li", { class: "riga-numero" + (principale ? " principale " + colore : "") });
+  const d = crea("div", { class: "rn-testo" });
+  d.append(crea("b", {}, n.nome));
+  if (n.nota) d.append(crea("small", {}, n.nota));
+  const a = crea("a", { class: "btn-chiama", href: "tel:" + n.tel.replace(/\s/g, ""), "aria-label": `Chiama ${n.nome}, ${n.tel}` });
+  a.append(icona("phone", "ico-s"), crea("span", {}, n.tel));
+  li.append(d, a);
+  return li;
+}
+function apriNumeri(chiave, origine){
+  const f = FINESTRE_NUMERI[chiave]; if (!f) return;
+  $("#fn-titolo").textContent = f.titolo;
+  $("#fn-intro").textContent = f.intro;
+  const ul = $("#fn-elenco"); ul.innerHTML = "";
+  f.numeri.forEach((n, i) => ul.append(rigaNumero(n, i === 0, f.colore)));
+  if (f.emergenza) ul.append(rigaNumero({ nome: "Emergenza", nota: "Se la situazione è grave", tel: "112" }, false));
+  $("#fn-piede").textContent = f.piede || "";
+  apriFoglio("#foglio-numeri", origine);
+}
+(function(){
+  UTILE.forEach(t => $("#tessere-utile").append(tessera(t)));
+  UTILE.slice(0, 4).forEach(t => $("#home-utile").append(tessera(t)));
+  $("#contatto-piede").textContent = CONFIG.CONTATTO;
+  $$("[data-email]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); scriviMail(); }));
+})();
+
+/* ----- Meteo (Open-Meteo, senza chiave) ----- */
+const METEO_CODICI = [
+  [[0], "Sereno", "sun"], [[1, 2], "Poco nuvoloso", "cloud-sun"], [[3], "Nuvoloso", "cloud"], [[45, 48], "Nebbia", "cloud-fog"],
+  [[51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82], "Pioggia", "cloud-rain"], [[71, 73, 75, 77, 85, 86], "Neve", "snowflake"], [[95, 96, 99], "Temporale", "cloud-lightning"]
+];
+const descriviMeteo = c => { const t = METEO_CODICI.find(([cc]) => cc.includes(c)); return t ? { testo: t[1], icona: t[2] } : { testo: "Variabile", icona: "cloud-sun" }; };
+(async function(){
+  const stato_ = $("#meteo-stato");
+  try {
+    const q = new URLSearchParams({ latitude: CONFIG.LAT, longitude: CONFIG.LON, current: "temperature_2m,weather_code,wind_speed_10m",
+      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max", timezone: "Europe/Rome", forecast_days: 3 });
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 8000);
+    const r = await fetch("https://api.open-meteo.com/v1/forecast?" + q, { signal: ctrl.signal });
+    const j = await r.json();
+    const ora = descriviMeteo(j.current.weather_code), gradi = Math.round(j.current.temperature_2m);
+    const box = $("#meteo-ora"); box.innerHTML = "";
+    const d = crea("div", { class: "descr" }); d.append(crea("b", {}, ora.testo), crea("small", {}, "Adesso a Campo Maiuri · vento " + Math.round(j.current.wind_speed_10m) + " km/h"));
+    box.append(icona(ora.icona), crea("span", { class: "gradi" }, gradi + "°"), d);
+    const ol = $("#meteo-giorni"); ol.innerHTML = "";
+    const avvisi = [];
+    j.daily.time.forEach((g, i) => {
+      const dd = new Date(g + "T12:00:00"), m = descriviMeteo(j.daily.weather_code[i]);
+      const li = crea("li"); li.append(crea("b", {}, i === 0 ? "Oggi" : i === 1 ? "Domani" : fSettBreve.format(dd)), icona(m.icona), crea("span", {}, Math.round(j.daily.temperature_2m_min[i]) + "° / " + Math.round(j.daily.temperature_2m_max[i]) + "°"));
+      ol.append(li);
+      const quando = i === 0 ? "oggi" : i === 1 ? "domani" : fSettimana.format(dd);
+      if (j.daily.weather_code[i] >= 95) avvisi.push("temporali " + quando);
+      else if (j.daily.precipitation_sum[i] >= 30) avvisi.push("piogge forti " + quando);
+      if (j.daily.wind_gusts_10m_max[i] >= 60) avvisi.push("raffiche di vento forte " + quando);
+    });
+    ol.hidden = false;
+    if (avvisi.length){
+      const a = $("#meteo-avviso"); a.innerHTML = "";
+      a.append(icona("triangle-alert", "ico-s"), crea("span", {}, "Dalle previsioni: " + avvisi.join(", ") + ". Controlla le allerte ufficiali."));
+      a.hidden = false;
+    }
+    const chip = $("#meteo-chip"); chip.innerHTML = ""; chip.append(icona(ora.icona, "ico-s"), document.createTextNode(gradi + "° " + ora.testo.toLowerCase()));
+    if (avvisi.length){ chip.append(crea("span", { style: "color:var(--annurca)" }, " · attenzione")); }
+    chip.hidden = false;
+  } catch(e){
+    stato_.textContent = "Le previsioni non sono disponibili in questo momento.";
+  }
+})();
+
+/* ----- Installazione sul telefono ----- */
+(function(){
+  const box = $("#installa"), btn = $("#btn-installa"), testo = $("#installa-testo");
+  const installata = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const mobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1;
+  let richiesta = null;
+  if (installata || memoria.leggi("prf-installa-chiuso", false) || !mobile) return;
+  testo.textContent = ios ? "Mettila tra le app: tocca Condividi e poi \"Aggiungi alla schermata Home\"." : "Mettila tra le app: dal menu del browser scegli \"Installa app\".";
+  box.hidden = false;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); richiesta = e; btn.hidden = false; testo.textContent = "Aggiungi Parco Ri-Fiorito tra le app del telefono."; });
+  btn.addEventListener("click", async () => { if (!richiesta) return; richiesta.prompt(); await richiesta.userChoice; richiesta = null; box.hidden = true; });
+  $("#chiudi-installa").addEventListener("click", () => { box.hidden = true; memoria.scrivi("prf-installa-chiuso", true); });
+  window.addEventListener("appinstalled", () => { box.hidden = true; });
+})();
+if ("serviceWorker" in navigator && location.protocol === "https:"){ navigator.serviceWorker.register("sw.js").catch(() => {}); }
+
+seguiHash(true);
+</script>
+</body>
+</html>

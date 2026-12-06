@@ -1,0 +1,53 @@
+{
+  "aggiornato": "2026-12-06T11:00:00+01:00",
+  "notizie": [
+    {
+      "id": "2026-12-06-borghi-d-autore",
+      "data": "2026-12-06",
+      "tipo": "evento",
+      "quando": "2026-12-07",
+      "titolo": "Borghi d'Autore, la Pro Loco presenta la 4ª edizione",
+      "sintesi": "Lunedì 7 dicembre alle 18:00, nell'aula consiliare del Comune in via Roma, convegno \"Il borgo tra patrimonio e comunità\" con il prof. Vincenzo Esposito dell'Università di Salerno, poi la consegna degli attestati di merito ad animatori, ambasciatori e custodi di borghi. La cittadinanza è invitata.",
+      "fonte": "Pro Loco San Mango Piemonte",
+      "link": "https://www.prolocosanmango.it/"
+    },
+    {
+      "id": "2026-12-04-acqua-ausino",
+      "data": "2026-12-04",
+      "tipo": "intervento",
+      "quando": "2026-12-04",
+      "titolo": "Acqua sospesa su tutto il territorio comunale",
+      "sintesi": "Ausino ha interrotto l'erogazione su tutto il territorio di San Mango per una perdita nel comune di Giffoni Sei Casali, con ripristino previsto entro le 2 di notte del 5 dicembre. Per i guasti c'è il numero verde 800 194026, attivo 24 ore su 24.",
+      "fonte": "Ausino",
+      "link": "https://www.ausino.it/comunicazioni/sospensione-idrica/1772-sospensione-idrica-non-programmata-del-04-12-2026-comuni-di-cava-de-tirreni-pellezzano-san-cipriano-picentino-san-mango-piemonte-e-tramonti.html"
+    },
+    {
+      "id": "2026-11-19-festa-albero-meleto",
+      "data": "2026-11-19",
+      "tipo": "evento",
+      "quando": "2026-11-25",
+      "titolo": "Festa dell'albero al meleto MeLaviglioso",
+      "sintesi": "Mercoledì 25 novembre la scuola di San Mango dell'Istituto comprensivo Salerno V Ogliara festeggia la Festa dell'albero al meleto MeLaviglioso, il progetto della Pro Loco dedicato alla mela annurca.",
+      "fonte": "IC Salerno V Ogliara",
+      "link": "https://www.comprensivogliara.it/festa-dellalbero-25-novembre-san-mango-p/"
+    },
+    {
+      "id": "2026-11-08-corrado-rocco",
+      "data": "2026-11-08",
+      "tipo": "notizia",
+      "titolo": "San Mango ricorda l'artista Corrado Rocco",
+      "sintesi": "È scomparso Corrado Rocco, artista e socio onorario della Pro Loco. Tra le sue opere legate al paese, la stele in ceramica dedicata alle vittime del lavoro e il logo della Pro Loco.",
+      "fonte": "SalernoToday",
+      "link": "https://www.salernotoday.it/cronaca/san-mango-piemonte-morto-corrado-rocco-8-novembre-2026.html"
+    },
+    {
+      "id": "2026-11-06-camion-a2",
+      "data": "2026-11-06",
+      "tipo": "notizia",
+      "titolo": "Camion ribaltato in A2 allo svincolo di San Mango",
+      "sintesi": "Nel tardo pomeriggio del 6 novembre un camion si è ribaltato sull'A2 in direzione sud, all'altezza dello svincolo di San Mango Piemonte. Il conducente è stato estratto dai Vigili del fuoco e portato in ospedale a Salerno; ci sono stati rallentamenti al traffico.",
+      "fonte": "Salernonotizie",
+      "link": "https://www.salernonotizie.it/2026/11/06/camion-si-ribalta-sulla2-a-san-mango-piemonte-un-ferito-in-ospedale/"
+    }
+  ]
+}
