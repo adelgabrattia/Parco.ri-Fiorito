@@ -166,6 +166,20 @@ html.subito .finestra{fill:var(--luce)}
 .vai-tutto:hover{border-color:var(--bosco)}
 .vai-tutto .ico{width:18px;height:18px}
 .fascia-notizie .vai-tutto{background:var(--aria)}
+
+/* Desktop: la Home diventa una griglia di schede */
+@media (min-width:1100px){
+  .wrap{max-width:1200px;padding:0 24px}
+  body[data-vista="home"]{background:var(--aria)}
+  .home-corpo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;max-width:1200px;margin:32px auto 0;padding:0 24px 48px;box-sizing:border-box;align-items:start}
+  .fascia,.fascia:first-child{margin:0;border-radius:24px;padding:28px 0 30px;box-shadow:0 1px 2px rgba(23,36,27,.06),0 14px 30px -22px rgba(23,36,27,.45)}
+  .fascia > .wrap{max-width:none;padding:0 28px}
+  .fascia-bacheca{grid-column:1;grid-row:1 / span 3}
+  .fascia-notizie,.fascia-utile{grid-column:2}
+  .fascia-patto{grid-column:1 / -1;padding:30px 0 34px}
+  .fascia-patto > .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:32px}
+  .fascia-patto .testa-sez{margin:0}
+}
 @media (min-width:900px){.vai-tutto{justify-self:start;padding:0 22px}}
 .urgenti{display:grid;gap:10px}
 .urgente-card{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--annurca);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--inchiostro)}
@@ -861,29 +875,46 @@ window.addEventListener("hashchange", () => seguiHash(false));
 /* ----- Paesaggio animato ----- */
 (function(){
   const NS = "http://www.w3.org/2000/svg";
-  const case_ = $("#case"), fiori = $("#fiori");
-  const base = 806, larg = 104, n = 12, x0 = 720 - (larg * n) / 2;
+  const svg = $(".paesaggio"), case_ = $("#case"), fiori = $("#fiori"), colline = svg.querySelectorAll(".collina"), prato = svg.querySelector("rect");
+  const base = 806, larg = 104;
   const tetti = ["#8E3A2F","#9C4433","#86352C"], muri = ["#F1EADB","#EADFCB","#F5EFE3"];
   function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
-  for (let i = 0; i < n; i++){
-    const x = x0 + i * larg, h = 96 + (i % 2) * 8, top = base - h;
-    el("rect", {x, y: top, width: larg, height: h, fill: muri[i % 3], stroke: "#CDBFA6", "stroke-width": 1.5}, case_);
-    el("path", {d: `M${x-6} ${top+2} L${x + larg/2} ${top-46} L${x+larg+6} ${top+2}Z`, fill: tetti[i % 3]}, case_);
-    const r = 0.9 + Math.abs(i - n/2) * 0.08;
-    [[x+18, top+20],[x+larg-44, top+20]].forEach(([fx, fy], k) => el("rect", {x: fx, y: fy, width: 26, height: 30, rx: 3, class: "finestra", style: `animation-delay:${(r + k*0.05).toFixed(2)}s`}, case_));
-    el("rect", {x: x + larg/2 - 13, y: base - 42, width: 26, height: 42, rx: 12, fill: "#5A6B4E"}, case_);
+  let ultimaL = 0;
+  function disegna(){
+    const w = svg.clientWidth || 1440, h = svg.clientHeight || 240;
+    // Su schermi larghi allarghiamo il disegno invece di ritagliarlo: case e fiori riempiono tutta la larghezza
+    const L = Math.max(1440, Math.round(260 * w / h));
+    if (L === ultimaL) return; ultimaL = L;
+    const x0v = 720 - L / 2;
+    svg.setAttribute("viewBox", `${x0v} 630 ${L} 260`);
+    svg.setAttribute("preserveAspectRatio", L > 1440 ? "xMidYMax meet" : "xMidYMax slice");
+    const s = L / 1440;
+    colline.forEach(c => c.setAttribute("transform", `translate(720 0) scale(${s} 1) translate(-720 0)`));
+    prato.setAttribute("x", x0v); prato.setAttribute("width", L);
+    case_.textContent = ""; fiori.textContent = "";
+    const n = Math.max(12, Math.ceil((L - 240) / larg / 2) * 2), xc = 720 - (larg * n) / 2;
+    for (let i = 0; i < n; i++){
+      const x = xc + i * larg, hh = 96 + (i % 2) * 8, top = base - hh;
+      el("rect", {x, y: top, width: larg, height: hh, fill: muri[i % 3], stroke: "#CDBFA6", "stroke-width": 1.5}, case_);
+      el("path", {d: `M${x-6} ${top+2} L${x + larg/2} ${top-46} L${x+larg+6} ${top+2}Z`, fill: tetti[i % 3]}, case_);
+      const r = 0.9 + Math.abs(i - n/2) * (0.96 / n);
+      [[x+18, top+20],[x+larg-44, top+20]].forEach(([fx, fy], k) => el("rect", {x: fx, y: fy, width: 26, height: 30, rx: 3, class: "finestra", style: `animation-delay:${(r + k*0.05).toFixed(2)}s`}, case_));
+      el("rect", {x: x + larg/2 - 13, y: base - 42, width: 26, height: 42, rx: 12, fill: "#5A6B4E"}, case_);
+    }
+    const colori = ["#E9A3B6","#F0B93F","#FFFFFF","#E9A3B6","#F6C9D4"], tot = Math.round(30 * s);
+    for (let i = 0; i < tot; i++){
+      const x = x0v + 20 + i * ((L - 40) / (tot - 1)) + ((i * 37) % 23) - 11;
+      const alt = 30 + (i * 13) % 24, y0 = 880 + (i % 3) * 6, y1 = y0 - alt;
+      const t = 1.3 + Math.abs(i - tot/2) * (1.2 / tot);
+      el("line", {x1: x, y1: y0, x2: x, y2: y1, stroke: "#2F5A2A", "stroke-width": 4, "stroke-linecap": "round", class: "stelo", style: `animation-delay:${t.toFixed(2)}s`}, fiori);
+      const g = el("g", {class: "fiore", style: `animation-delay:${(t + 0.4).toFixed(2)}s`}, fiori);
+      const rr = 7 + (i % 3) * 2, col = colori[i % colori.length];
+      for (let q = 0; q < 5; q++){ const a = q / 5 * Math.PI * 2 - Math.PI / 2; el("circle", {cx: (x + Math.cos(a) * rr).toFixed(1), cy: (y1 + Math.sin(a) * rr).toFixed(1), r: rr * 0.85, fill: col}, g); }
+      el("circle", {cx: x, cy: y1, r: rr * 0.6, fill: col === "#F0B93F" ? "#A8282E" : "#F0B93F"}, g);
+    }
   }
-  const colori = ["#E9A3B6","#F0B93F","#FFFFFF","#E9A3B6","#F6C9D4"], tot = 30;
-  for (let i = 0; i < tot; i++){
-    const x = 20 + i * (1400 / (tot - 1)) + ((i * 37) % 23) - 11;
-    const alt = 30 + (i * 13) % 24, y0 = 880 + (i % 3) * 6, y1 = y0 - alt;
-    const t = 1.3 + Math.abs(i - tot/2) * 0.04;
-    el("line", {x1: x, y1: y0, x2: x, y2: y1, stroke: "#2F5A2A", "stroke-width": 4, "stroke-linecap": "round", class: "stelo", style: `animation-delay:${t.toFixed(2)}s`}, fiori);
-    const g = el("g", {class: "fiore", style: `animation-delay:${(t + 0.4).toFixed(2)}s`}, fiori);
-    const rr = 7 + (i % 3) * 2, col = colori[i % colori.length];
-    for (let p = 0; p < 5; p++){ const a = p / 5 * Math.PI * 2 - Math.PI / 2; el("circle", {cx: (x + Math.cos(a) * rr).toFixed(1), cy: (y1 + Math.sin(a) * rr).toFixed(1), r: rr * 0.85, fill: col}, g); }
-    el("circle", {cx: x, cy: y1, r: rr * 0.6, fill: col === "#F0B93F" ? "#A8282E" : "#F0B93F"}, g);
-  }
+  disegna();
+  let attesa; addEventListener("resize", () => { clearTimeout(attesa); attesa = setTimeout(disegna, 200); });
 })();
 
 /* ----- Date ----- */
@@ -1228,7 +1259,7 @@ function disegnaHome(){
   });
   box.hidden = !urg.length;
   const ul = $("#home-messaggi"); ul.innerHTML = "";
-  const altri = ordina(stato.messaggi.filter(m => !urgenteRecente(m))).slice(0, 3);
+  const altri = ordina(stato.messaggi.filter(m => !urgenteRecente(m))).slice(0, matchMedia("(min-width:1100px)").matches ? 6 : 3);
   if (!altri.length && !urg.length){
     ul.append(crea("li", { class: "vuoto-mini" }, stato.caricata ? "Ancora nessun messaggio. Rompi il ghiaccio: scrivi un saluto ai vicini." : "Caricamento dei messaggi…"));
   }
