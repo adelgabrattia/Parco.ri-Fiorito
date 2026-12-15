@@ -8,6 +8,14 @@
 <meta property="og:title" content="Parco ri-Fiorito">
 <meta property="og:description" content="Una comunità che torna a vivere. Bacheca dei vicini, eventi e informazioni utili per Parco Fiorito, San Mango Piemonte.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://adelgabrattia.github.io/Parco.ri-Fiorito/">
+<meta property="og:site_name" content="Parco ri-Fiorito">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://adelgabrattia.github.io/Parco.ri-Fiorito/icone/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Parco ri-Fiorito: una fila di casette e fiori, una comunità che torna a vivere">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#24452F">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icone/favicon-32.png">
@@ -166,6 +174,7 @@ html.subito .finestra{fill:var(--luce)}
 .vai-tutto:hover{border-color:var(--bosco)}
 .vai-tutto .ico{width:18px;height:18px}
 .fascia-notizie .vai-tutto{background:var(--aria)}
+.visite{display:inline-flex;align-items:center;gap:6px;justify-self:start;margin:4px 0 0;padding:.3em .8em;border-radius:999px;background:rgba(255,255,255,.75);color:#A23B5D;font-size:.9rem;font-weight:700}
 
 /* Desktop: la Home diventa una griglia di schede */
 @media (min-width:1100px){
@@ -452,6 +461,7 @@ textarea:focus,input:focus{border-color:var(--bosco);outline:none;box-shadow:0 0
           <span class="occhiello"><svg class="ico"><use href="#i-message-circle"/></svg>Bacheca</span>
           <h2 id="h-bacheca">Cosa si dice nel parco</h2>
           <p class="sottotitolo">Avvisi, richieste e idee dei vicini.</p>
+          <p class="visite" id="visite" hidden><svg class="ico ico-s"><use href="#i-users"/></svg><span id="visite-testo"></span></p>
         </header>
         <button class="scrivi-barra" type="button" data-scrivi>Scrivi ai vicini…<span class="piu"><svg class="ico ico-s"><use href="#i-plus"/></svg></span></button>
         <div class="urgenti" id="home-urgenti" hidden></div>
@@ -640,6 +650,10 @@ const CONFIG = {
   SOGLIA_IDEA: 10,
   // Per quante ore un avviso urgente resta in cima
   ORE_URGENTE: 48,
+  // Codice dell'account GoatCounter (contatore visite senza cookie). Vuoto = contatore spento.
+  GOATCOUNTER: "",
+  // Da quante visite in su il contatore si mostra in Home
+  SOGLIA_VISITE: 50,
   CONTATTO: "Per informazioni: Adel, tel. [numero]",
   // Posizione del parco per il meteo
   LAT: 40.6913, LON: 14.8536
@@ -663,7 +677,7 @@ const EVENTI = [
     fine: "2026-12-23T17:30:00+01:00",
     luogo: "Fermata dell'autobus di Parco Fiorito, località Campo Maiuri, San Mango Piemonte",
     ritrovo: "davanti alla fermata dell'autobus di Parco Fiorito",
-    testo: "Si parte con la benedizione di don Carlo, aperta a tutti: grandi, piccoli e vicini di ogni parco. Poi i bambini passano casa per casa a cantare i canti di Natale, e chi vuole li accompagna. Con la Pro Loco raccogliamo alimenti per chi ne ha più bisogno durante le feste.",
+    testo: "Si parte con la benedizione di Don Carlo, della Parrocchia Santi Nicola e Matteo, aperta a tutti. Poi i bambini passano casa per casa con i canti di Natale, e chi vuole li accompagna. Con noi c'è la Pro Loco San Mango Piemonte: durante il giro spiega come partecipare alla raccolta viveri e dove consegnarli. La parrocchia li donerà alle famiglie più bisognose del comune.",
     dona: ["Pasta e riso", "Legumi e pelati", "Olio", "Tonno", "Panettone o pandoro", "Biscotti"],
     nota: "Solo prodotti confezionati, con etichetta e non scaduti.",
     risultato: "",   // per esempio: "80 kg di alimenti raccolti"
@@ -682,18 +696,18 @@ const SONDAGGIO = {
 // in_evidenza: true li fissa in cima. link e linkTesto sono facoltativi.
 const MESSAGGI_REDAZIONE = [
   {
-    data: "2026-12-06T10:55:00+01:00", tipo: "chiacchiere", in_evidenza: true, fino: "2026-12-07T20:00:00+01:00",
-    testo: "Domani, lunedì 7 dicembre alle 18:00, la Pro Loco presenta la 4ª edizione di Borghi d'Autore nell'aula consiliare del Comune, in via Roma: un convegno su borgo, patrimonio e comunità e la consegna degli attestati ai custodi dei borghi. È aperto a tutti: andiamoci anche da Parco Fiorito!",
-    link: "#eventi", linkTesto: "Tutti i dettagli"
+    data: "2026-12-06T10:55:00+01:00", tipo: "chiacchiere",
+    testo: "Lunedì 7 dicembre, nell'aula consiliare del Comune, la Pro Loco ha presentato la 4ª edizione di Borghi d'Autore: un convegno su borgo, patrimonio e comunità, con la consegna degli attestati ai custodi dei borghi.",
+    link: "#n-2026-12-06-borghi-d-autore", linkTesto: "Leggi la notizia"
   },
   {
     data: "2026-12-06T10:30:00+01:00", tipo: "chiacchiere", in_evidenza: true,
-    testo: "Mercoledì 23 dicembre alle 16:00 ci vediamo davanti alla fermata dell'autobus di Parco Fiorito: don Carlo benedice il parco e chi c'è, poi i bambini partono con i canti di Natale casa per casa. Con la Pro Loco raccogliamo alimenti confezionati per chi ne ha più bisogno. Siete tutti invitati!",
+    testo: "Mercoledì 23 dicembre alle 16:00 ci vediamo davanti alla fermata dell'autobus di Parco Fiorito: Don Carlo benedice il parco e chi c'è, poi i bambini partono con i canti di Natale casa per casa. Con noi ci sarà la Pro Loco, che spiegherà come partecipare alla raccolta viveri per le famiglie del comune. Siete tutti invitati!",
     link: "#eventi", linkTesto: "Tutti i dettagli"
   },
   {
     data: "2026-12-04T12:00:00+01:00", tipo: "urgente",
-    testo: "Venerdì 4 dicembre Ausino ha sospeso l'acqua su tutto il territorio di San Mango per una perdita a Giffoni Sei Casali, con ripristino previsto entro le 2 di notte. Se ti manca ancora l'acqua, il numero verde guasti di Ausino è 800 194026, attivo 24 ore su 24.",
+    testo: "Venerdì 4 dicembre Ausino ha sospeso l'acqua su tutto il territorio di San Mango per una perdita a Giffoni Sei Casali, con ripristino previsto in nottata. Per i guasti dell'acqua il numero verde di Ausino è 800 194026, attivo 24 ore su 24.",
     link: "#n-2026-12-04-acqua-ausino", linkTesto: "Leggi la notizia"
   }
 ];
@@ -704,7 +718,7 @@ const UTILE = [
   { nome: "Emergenze", sotto: "112 e altri numeri", foglio: "emergenze", icona: "siren", colore: "rosso" },
   { nome: "Guardia medica", sotto: "Numeri e quando chiamare", foglio: "guardia", icona: "stethoscope" },
   { nome: "Farmacia di turno", sotto: "Salerno e dintorni", link: "https://www.torrinomedica.it/farmacie/salerno/", icona: "cross" },
-  { nome: "Rifiuti", sotto: "Calendario della raccolta", link: CALENDARIO_RIFIUTI, icona: "recycle", rifiuti: true },
+  { nome: "Rifiuti", sotto: "Cosa esporre stasera", foglio: "rifiuti", icona: "recycle", rifiuti: true },
   { nome: "Ingombranti", sotto: "Prenota il ritiro", link: "https://www.dmtsrl.it/prenotazione/", icona: "sofa" },
   { nome: "Numero verde rifiuti", tel: "800 774 704", sotto: "800 774 704 · ore 9-13", icona: "phone" },
   { nome: "Acqua, guasti", tel: "800 194026", sotto: "Ausino · 24 ore su 24", icona: "droplet", colore: "blu" },
@@ -732,7 +746,7 @@ const FINESTRE_NUMERI = {
     titolo: "Guardia medica", colore: "verde",
     intro: "Per un problema di salute che non può aspettare, quando il medico di famiglia non c'è: di notte, nel fine settimana e nei giorni festivi.",
     numeri: [
-      { nome: "Guardia medica di zona", tel: "089 861960" },
+      { nome: "Guardia medica di zona", nota: "Numero da verificare", tel: "089 861960" },
       { nome: "Guardia medica di Salerno", nota: "Via Vernieri", tel: "089 5647306" }
     ],
     emergenza: true
@@ -740,7 +754,15 @@ const FINESTRE_NUMERI = {
 };
 // I giorni della raccolta, dal calendario: { giorno: "lunedì", cosa: "Organico" }.
 // Quando li inserisci, la tessera Rifiuti mostra cosa esporre stasera.
-const RACCOLTA = [];
+const RACCOLTA = [
+  { giorno: "lunedì", cosa: "Indifferenziata" },
+  { giorno: "martedì", cosa: "Organico" },
+  { giorno: "mercoledì", cosa: "Plastica" },
+  { giorno: "giovedì", cosa: "Carta, cartone e vetro" },
+  { giorno: "venerdì", cosa: "Organico" },
+  { giorno: "sabato", cosa: "" },
+  { giorno: "domenica", cosa: "Organico e plastica" }
+];
 
 /* ============================================================
    Da qui in giù non serve modificare nulla
@@ -1589,9 +1611,9 @@ function disegnaNotizie(){
 function scriviMail(){ location.href = "mailto:" + CONFIG.EMAIL_NOME + "@" + CONFIG.EMAIL_DOMINIO + "?subject=" + encodeURIComponent("Parco ri-Fiorito"); }
 function rifiutiStasera(){
   if (!RACCOLTA.length) return null;
-  const domani = fSettimana.format(new Date(Date.now() + 864e5)).toLowerCase();
-  const r = RACCOLTA.find(x => x.giorno.toLowerCase() === domani);
-  return r ? "Stasera fuori: " + r.cosa : "Stasera niente da esporre";
+  const oggi = fSettimana.format(new Date()).toLowerCase();
+  const r = RACCOLTA.find(x => x.giorno.toLowerCase() === oggi);
+  return r && r.cosa ? "Stasera fuori: " + r.cosa : "Stasera niente da esporre";
 }
 function tessera(t){
   const sotto = t.rifiuti && rifiutiStasera() ? rifiutiStasera() : (t.sotto || t.tel || "");
@@ -1605,24 +1627,38 @@ function tessera(t){
   el.append(c, crea("b", {}, t.nome), crea("small", {}, sotto));
   return el;
 }
+function finestraRifiuti(){
+  const oggi = fSettimana.format(new Date()).toLowerCase();
+  const i = Math.max(0, RACCOLTA.findIndex(x => x.giorno === oggi));
+  const giri = [...RACCOLTA.slice(i), ...RACCOLTA.slice(0, i)];
+  return { titolo: "Raccolta differenziata", colore: "verde",
+    intro: "Cosa mettere fuori la sera, giorno per giorno.",
+    numeri: giri.map((x, k) => ({ nome: k === 0 ? "Stasera, " + x.giorno : x.giorno[0].toUpperCase() + x.giorno.slice(1), nota: x.cosa || "Niente da esporre" })),
+    piede: "Ingombranti: prenota il ritiro con DM Technology al numero verde 800 774 704.",
+    link: { url: CALENDARIO_RIFIUTI, testo: "Calendario ufficiale" } };
+}
 function rigaNumero(n, principale, colore){
   const li = crea("li", { class: "riga-numero" + (principale ? " principale " + colore : "") });
   const d = crea("div", { class: "rn-testo" });
   d.append(crea("b", {}, n.nome));
   if (n.nota) d.append(crea("small", {}, n.nota));
-  const a = crea("a", { class: "btn-chiama", href: "tel:" + n.tel.replace(/\s/g, ""), "aria-label": `Chiama ${n.nome}, ${n.tel}` });
-  a.append(icona("phone", "ico-s"), crea("span", {}, n.tel));
-  li.append(d, a);
+  li.append(d);
+  if (n.tel){
+    const a = crea("a", { class: "btn-chiama", href: "tel:" + n.tel.replace(/\s/g, ""), "aria-label": `Chiama ${n.nome}, ${n.tel}` });
+    a.append(icona("phone", "ico-s"), crea("span", {}, n.tel));
+    li.append(a);
+  }
   return li;
 }
 function apriNumeri(chiave, origine){
-  const f = FINESTRE_NUMERI[chiave]; if (!f) return;
+  const f = chiave === "rifiuti" ? finestraRifiuti() : FINESTRE_NUMERI[chiave]; if (!f) return;
   $("#fn-titolo").textContent = f.titolo;
   $("#fn-intro").textContent = f.intro;
   const ul = $("#fn-elenco"); ul.innerHTML = "";
   f.numeri.forEach((n, i) => ul.append(rigaNumero(n, i === 0, f.colore)));
   if (f.emergenza) ul.append(rigaNumero({ nome: "Emergenza", nota: "Se la situazione è grave", tel: "112" }, false));
   $("#fn-piede").textContent = f.piede || "";
+  if (f.link){ const a = crea("a", { href: f.link.url, target: "_blank", rel: "noopener" }, f.link.testo); $("#fn-piede").append(f.piede ? " " : "", a); }
   apriFoglio("#foglio-numeri", origine);
 }
 (function(){
@@ -1693,6 +1729,25 @@ const descriviMeteo = c => { const t = METEO_CODICI.find(([cc]) => cc.includes(c
 if ("serviceWorker" in navigator && location.protocol === "https:"){ navigator.serviceWorker.register("sw.js").catch(() => {}); }
 
 seguiHash(true);
+</script>
+<script>
+/* Contatore visite (GoatCounter, senza cookie). Si attiva solo con CONFIG.GOATCOUNTER compilato. */
+(function(){
+  const code = CONFIG.GOATCOUNTER; if (!code) return;
+  const base = "https://" + code + ".goatcounter.com";
+  const sc = document.createElement("script");
+  sc.async = true; sc.src = "https://gc.zgo.at/count.js"; sc.dataset.goatcounter = base + "/count";
+  document.head.appendChild(sc);
+  fetch(base + "/counter/" + encodeURIComponent(location.pathname) + ".json")
+    .then(r => r.ok ? r.json() : null)
+    .then(j => {
+      if (!j) return;
+      const n = parseInt(String(j.count).replace(/\D/g, ""), 10);
+      if (!n || n < CONFIG.SOGLIA_VISITE) return;
+      $("#visite-testo").textContent = "Già " + n.toLocaleString("it-IT") + " visite su Parco ri-Fiorito";
+      $("#visite").hidden = false;
+    }).catch(() => {});
+})();
 </script>
 </body>
 </html>

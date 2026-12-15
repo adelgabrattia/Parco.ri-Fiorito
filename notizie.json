@@ -1,6 +1,16 @@
 {
-  "aggiornato": "2026-12-08T06:40:00+01:00",
+  "aggiornato": "2026-12-15T11:10:00+01:00",
   "notizie": [
+    {
+      "id": "2026-12-15-lavori-a2",
+      "data": "2026-12-15",
+      "tipo": "intervento",
+      "quando": "2026-12-15",
+      "titolo": "Lavori sull'A2 tra Salerno e San Mango, verso sud",
+      "sintesi": "Anas sta rifacendo la pavimentazione dell'A2 in direzione sud tra gli svincoli di Salerno e San Mango Piemonte. Chi viaggia verso sud deve uscire a Salerno Fratte e prendere la tangenziale fino a Pontecagnano, dove si rientra in autostrada.",
+      "fonte": "InfoCilento",
+      "link": "https://www.infocilento.it/lavori-autostrada-a2-salerno-san-mango-piemonte-deviazioni/"
+    },
     {
       "id": "2026-12-06-borghi-d-autore",
       "data": "2026-12-06",
@@ -10,6 +20,15 @@
       "sintesi": "Lunedì 7 dicembre alle 18:00, nell'aula consiliare del Comune in via Roma, convegno \"Il borgo tra patrimonio e comunità\" con il prof. Vincenzo Esposito dell'Università di Salerno, poi la consegna degli attestati di merito ad animatori, ambasciatori e custodi di borghi. La cittadinanza è invitata.",
       "fonte": "Pro Loco San Mango Piemonte",
       "link": "https://www.prolocosanmango.it/"
+    },
+    {
+      "id": "2026-12-04-sciopero-dm-technology",
+      "data": "2026-12-04",
+      "tipo": "notizia",
+      "titolo": "Sciopero degli operatori della raccolta rifiuti",
+      "sintesi": "Venerdì 4 dicembre i lavoratori della DM Technology, che a San Mango si occupano di raccolta e spazzamento, hanno scioperato per tutta la giornata. Il sindacato Fiadel chiede di risolvere questioni su stipendi, straordinari e turni e si dice pronto a nuove astensioni.",
+      "fonte": "SalernoToday",
+      "link": "https://www.salernotoday.it/cronaca/sciopero-dm-technology-san-mango-positano-4-dicembre-2026.html"
     },
     {
       "id": "2026-12-04-acqua-ausino",
@@ -25,9 +44,9 @@
       "id": "2026-12-01-laboratori-gentilezza",
       "data": "2026-12-01",
       "tipo": "evento",
-      "quando": "2026-12-10",
-      "titolo": "Laboratori gratuiti sulla gentilezza a La Natura dei bimbi",
-      "sintesi": "L'associazione Semi di Luce APS, con CSV Salerno e La Natura dei bimbi, propone due laboratori creativi gratuiti dai 5 anni in su: giovedì 10 dicembre alle 16:30 \"Albero della Gentilezza\" e sabato 19 dicembre alle 10:00 un open day con \"Biglietti della Gentilezza\". Si partecipa su prenotazione al 327 9288857.",
+      "quando": "2026-12-19",
+      "titolo": "Laboratori gratuiti sulla gentilezza per bambini",
+      "sintesi": "A La Natura dei bimbi due laboratori gratuiti per bambini dai 5 anni: l'Albero della Gentilezza giovedì 10 dicembre alle 16:30 e i Biglietti della Gentilezza all'open day di sabato 19 dicembre alle 10. Serve la prenotazione al 327 9288857.",
       "fonte": "CSV Salerno",
       "link": "https://www.csvsalerno.it/all/pericittadini/2026/12/01/la-gentilezza-prende-forma-a-san-mango-piemonte/"
     },
