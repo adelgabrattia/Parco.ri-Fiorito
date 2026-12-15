@@ -174,6 +174,8 @@ html.subito .finestra{fill:var(--luce)}
 .vai-tutto:hover{border-color:var(--bosco)}
 .vai-tutto .ico{width:18px;height:18px}
 .fascia-notizie .vai-tutto{background:var(--aria)}
+.riga-sezione{list-style:none;margin:14px 2px 2px;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2F5D7A}
+.riga-sezione:first-child{margin-top:0}
 .visite{display:inline-flex;align-items:center;gap:6px;justify-self:start;margin:4px 0 0;padding:.3em .8em;border-radius:999px;background:rgba(255,255,255,.75);color:#A23B5D;font-size:.9rem;font-weight:700}
 
 /* Desktop: la Home diventa una griglia di schede */
@@ -654,7 +656,6 @@ const CONFIG = {
   GOATCOUNTER: "",
   // Da quante visite in su il contatore si mostra in Home
   SOGLIA_VISITE: 50,
-  CONTATTO: "Per informazioni: Adel, tel. [numero]",
   // Posizione del parco per il meteo
   LAT: 40.6913, LON: 14.8536
 };
@@ -722,7 +723,7 @@ const UTILE = [
   { nome: "Ingombranti", sotto: "Prenota il ritiro", link: "https://www.dmtsrl.it/prenotazione/", icona: "sofa" },
   { nome: "Numero verde rifiuti", tel: "800 774 704", sotto: "800 774 704 · ore 9-13", icona: "phone" },
   { nome: "Acqua, guasti", tel: "800 194026", sotto: "Ausino · 24 ore su 24", icona: "droplet", colore: "blu" },
-  { nome: "Bus 21", sotto: "Orari e fermate", link: "https://moovitapp.com/index/it/mezzi_pubblici-line-21-Napoli_e_Campania-882-857809-20395530-0", icona: "bus", colore: "blu" },
+  { nome: "Bus 21", sotto: "Orari da Parco Fiorito", foglio: "bus", icona: "bus", colore: "blu", bus: true },
   { nome: "Comune", tel: "089 631031", icona: "landmark", colore: "blu" },
   { nome: "Parrocchia", tel: "089 631927", icona: "church", colore: "giallo" },
   { nome: "Pro Loco", tel: "376 028 2921", icona: "flag", colore: "giallo" },
@@ -751,6 +752,22 @@ const FINESTRE_NUMERI = {
     ],
     emergenza: true
   }
+};
+// Bus 21 Busitalia dal Capolinea Parco Fiorito (dal lunedì al sabato). Fonte: Moovit, dicembre 2026.
+const BUS_21 = {
+  verso_salerno: [
+    { parte: "07:05", arriva: "Salerno, p.za XXIV Maggio 07:37 · Vinciprova 07:44" },
+    { parte: "08:35", arriva: "Salerno, p.za XXIV Maggio 09:08 · Ligea 09:20" },
+    { parte: "14:15", arriva: "Salerno, p.za XXIV Maggio 14:45 · Vinciprova 14:53" },
+    { parte: "19:45", arriva: "Salerno, p.za XXIV Maggio 20:16 · Vinciprova 20:24" }
+  ],
+  verso_parco: [
+    { parte: "07:45", arriva: "arrivo a Parco Fiorito 08:28" },
+    { parte: "13:30", arriva: "arrivo a Parco Fiorito 14:14" },
+    { parte: "18:55", arriva: "arrivo a Parco Fiorito 19:39" }
+  ],
+  orari_ufficiali: "https://www.fsbusitalia.it/content/fsbusitalia/it/campania/orari-e-linee/orari-urbani-di-salerno.html",
+  moovit: "https://moovitapp.com/index/it/mezzi_pubblici-Capolinea_Parco_Fiorito-Napoli_e_Campania-stop_15438009-882"
 };
 // I giorni della raccolta, dal calendario: { giorno: "lunedì", cosa: "Organico" }.
 // Quando li inserisci, la tessera Rifiuti mostra cosa esporre stasera.
@@ -1616,7 +1633,7 @@ function rifiutiStasera(){
   return r && r.cosa ? "Stasera fuori: " + r.cosa : "Stasera niente da esporre";
 }
 function tessera(t){
-  const sotto = t.rifiuti && rifiutiStasera() ? rifiutiStasera() : (t.sotto || t.tel || "");
+  const sotto = t.rifiuti && rifiutiStasera() ? rifiutiStasera() : t.bus ? prossimoBus() : (t.sotto || t.tel || "");
   let el;
   if (t.tel){ el = crea("a", { href: "tel:" + t.tel.replace(/\s/g, ""), "aria-label": `${t.nome}, chiama ${t.tel}` }); }
   else if (t.email){ el = crea("button", { type: "button" }); el.addEventListener("click", scriviMail); }
@@ -1626,6 +1643,25 @@ function tessera(t){
   const c = crea("span", { class: "cerchio" }); c.append(icona(t.icona));
   el.append(c, crea("b", {}, t.nome), crea("small", {}, sotto));
   return el;
+}
+function prossimoBus(){
+  const ora = new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit", hour12: false, ...TZ }).format(new Date());
+  const giorno = fSettimana.format(new Date()).toLowerCase();
+  if (giorno === "domenica") return "Oggi non passa · domani alle " + BUS_21.verso_salerno[0].parte;
+  const p = BUS_21.verso_salerno.find(c => c.parte > ora);
+  if (p) return "Prossimo da qui alle " + p.parte;
+  return (giorno === "sabato" ? "Lunedì" : "Domani") + " alle " + BUS_21.verso_salerno[0].parte;
+}
+function finestraBus(){
+  const righe = [{ sezione: "Da Parco Fiorito verso Salerno" },
+    ...BUS_21.verso_salerno.map(c => ({ nome: c.parte, nota: c.arriva })),
+    { sezione: "Da Salerno (Vinciprova) verso Parco Fiorito" },
+    ...BUS_21.verso_parco.map(c => ({ nome: c.parte, nota: c.arriva }))];
+  return { titolo: "Bus 21 · Parco Fiorito", colore: "blu",
+    intro: "Busitalia, dal lunedì al sabato. Domenica e festivi non passa. La fermata è il capolinea di Parco Fiorito.",
+    numeri: righe, senzaEvidenza: true,
+    piede: "Orari presi da Moovit a dicembre 2026: possono cambiare.",
+    link: { url: BUS_21.orari_ufficiali, testo: "Orari ufficiali Busitalia" } };
 }
 function finestraRifiuti(){
   const oggi = fSettimana.format(new Date()).toLowerCase();
@@ -1651,11 +1687,11 @@ function rigaNumero(n, principale, colore){
   return li;
 }
 function apriNumeri(chiave, origine){
-  const f = chiave === "rifiuti" ? finestraRifiuti() : FINESTRE_NUMERI[chiave]; if (!f) return;
+  const f = chiave === "rifiuti" ? finestraRifiuti() : chiave === "bus" ? finestraBus() : FINESTRE_NUMERI[chiave]; if (!f) return;
   $("#fn-titolo").textContent = f.titolo;
   $("#fn-intro").textContent = f.intro;
   const ul = $("#fn-elenco"); ul.innerHTML = "";
-  f.numeri.forEach((n, i) => ul.append(rigaNumero(n, i === 0, f.colore)));
+  f.numeri.forEach((n, i) => ul.append(n.sezione ? crea("li", { class: "riga-sezione" }, n.sezione) : rigaNumero(n, i === 0 && !f.senzaEvidenza, f.colore)));
   if (f.emergenza) ul.append(rigaNumero({ nome: "Emergenza", nota: "Se la situazione è grave", tel: "112" }, false));
   $("#fn-piede").textContent = f.piede || "";
   if (f.link){ const a = crea("a", { href: f.link.url, target: "_blank", rel: "noopener" }, f.link.testo); $("#fn-piede").append(f.piede ? " " : "", a); }
@@ -1664,7 +1700,7 @@ function apriNumeri(chiave, origine){
 (function(){
   UTILE.forEach(t => $("#tessere-utile").append(tessera(t)));
   UTILE.slice(0, 4).forEach(t => $("#home-utile").append(tessera(t)));
-  $("#contatto-piede").textContent = CONFIG.CONTATTO;
+  { const a = crea("a", { href: "#", "data-email": "" }, "Scrivici una mail"); $("#contatto-piede").append("Per informazioni: ", a); }
   $$("[data-email]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); scriviMail(); }));
 })();
 

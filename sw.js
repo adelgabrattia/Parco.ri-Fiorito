@@ -1,6 +1,6 @@
 // Parco Ri-Fiorito – funzionamento come app sul telefono.
 // Quando pubblichi una nuova versione della pagina, aumenta il numero qui sotto.
-const VERSIONE = 'prf-v8';
+const VERSIONE = 'prf-v9';
 const FILE_BASE = [
   './',
   './index.html',
